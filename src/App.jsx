@@ -1,6 +1,52 @@
 // JEFF'S INSTALLATION — App Component
 
 import { useState, useEffect, useRef } from "react"
+import { PRICE_CATEGORIES, ADDITIONAL_TITLE, HAUL_AWAY, ADDITIONAL_SERVICES, TRIP_CHARGE, TRIP_CHARGE_AREAS } from "./prices.js"
+import { ROUTES, PAGE_META, FAQS, pageFromPath } from "./seo.js"
+
+const LOGO_SRC = "https://images.squarespace-cdn.com/content/v1/6799665bac32f337ec645c92/1765612357840-OST6GM1BR7M33IYC0XUC/public.png?format=300w"
+
+// Real <a href> links so search engines can crawl every page; plain clicks stay in-app.
+function Link({ to, onNavigate, style, children, ...rest }) {
+  const handleClick = (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    onNavigate(to)
+  }
+  return (
+    <a href={ROUTES[to]} onClick={handleClick} style={{ textDecoration: "none", display: "inline-block", ...style }} {...rest}>
+      {children}
+    </a>
+  )
+}
+
+// Descriptive alt text for installation photos, keyed by file name.
+const PHOTO_ALT = {
+  "Dishwasher": "Dishwasher installed in an Edmonton kitchen",
+  "Dishwasher2": "Dishwasher installation by Jeff's Installation",
+  "Dishwasher3": "Panel-ready dishwasher installation",
+  "Dishwasher4": "Close-up of a completed dishwasher installation",
+  "Double-Wall-Oven": "Double wall oven installed in kitchen cabinetry",
+  "Electric-Cooktop": "Electric cooktop installed in a countertop",
+  "Electric-Range": "Electric range installation",
+  "Fridge": "Refrigerator installed with waterline hookup",
+  "Fridge2": "Panel-ready refrigerator installation",
+  "Gas-CookTop": "Gas cooktop installation",
+  "Gas-Range": "Gas range installation",
+  "General": "Kitchen appliance installation by Jeff's Installation",
+  "General2": "New kitchen appliances installed in an Edmonton home",
+  "General3": "Built-in kitchen appliance installation",
+  "General4": "Completed kitchen appliance installation",
+  "General5": "Multi-family kitchen appliance installation",
+  "Insert-Hood-Fan": "Insert hood fan installation",
+  "MicrowaveOTR": "Over-the-range microwave installation",
+  "Trim-Kit-Microwave": "Built-in microwave with trim kit installation",
+  "Under-Cabinet-Hood-Fan": "Under-cabinet hood fan installation",
+  "Wall-Oven": "Single wall oven installation",
+  "Washer-and-Dryer-Stacked": "Stacked washer and dryer installation",
+  "Washer-and-dryer-sidebyside": "Side-by-side washer and dryer installation",
+}
+const photoAlt = (src) => PHOTO_ALT[src.split("/").pop().replace(/\.webp$/, "")] || "Appliance installation by Jeff's Installation"
 
 // ─── Scroll Animation Hook ────────────────────────────────────────────────────
 // Injects a global <style> once, then returns a ref you attach to any element.
@@ -153,29 +199,30 @@ function NavBar({ onNavigate }) {
         borderBottom: "1px solid rgba(201,151,58,0.2)",
         fontFamily: "'DM Sans', sans-serif",
       }}>
-        <div style={{ cursor: "pointer" }} onClick={() => nav("home")}>
+        <Link to="home" onNavigate={nav} aria-label="Jeff's Installation home" style={{ display: "block" }}>
           <img
-            src="https://images.squarespace-cdn.com/content/v1/6799665bac32f337ec645c92/1765612357840-OST6GM1BR7M33IYC0XUC/public.png?format=1500w"
+            src={LOGO_SRC}
             alt="Jeff's Installation"
+            height="42"
             style={{ height: 42, display: "block" }}
           />
-        </div>
+        </Link>
 
         {/* Desktop links */}
         <div className="jeff-nav-links" style={{ display: "flex", alignItems: "center", gap: 36 }}>
           {[["services","What We Offer"],["about","About"],["contact","Contact"]].map(([page, label]) => (
-            <button key={page} onClick={() => nav(page)} style={{
+            <Link key={page} to={page} onNavigate={nav} style={{
               color: "rgba(255,255,255,0.82)", background: "none", border: "none",
               fontSize: 14, fontWeight: 500, letterSpacing: "0.04em",
               textTransform: "uppercase", cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
-            }}>{label}</button>
+            }}>{label}</Link>
           ))}
-          <button onClick={() => nav("book")} style={{
+          <Link to="book" onNavigate={nav} style={{
             background: "#c9973a", color: "#0d1b2a", padding: "9px 20px",
             borderRadius: 4, border: "none", fontSize: 14, fontWeight: 600,
             letterSpacing: "0.04em", textTransform: "uppercase",
             cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
-          }}>Book an Installation</button>
+          }}>Book an Installation</Link>
         </div>
 
         {/* Hamburger — hidden on desktop via CSS, shown on mobile */}
@@ -214,19 +261,19 @@ function NavBar({ onNavigate }) {
           }}
         >
           {[["services","What We Offer"],["about","About"],["contact","Contact"]].map(([page, label]) => (
-            <button key={page} onClick={() => nav(page)} style={{
+            <Link key={page} to={page} onNavigate={nav} style={{
               color: "rgba(255,255,255,0.82)", background: "none", border: "none",
               fontSize: 16, fontWeight: 500, cursor: "pointer",
               fontFamily: "'DM Sans', sans-serif", textAlign: "left",
               padding: "12px 0", borderBottom: "1px solid rgba(255,255,255,0.06)",
-            }}>{label}</button>
+            }}>{label}</Link>
           ))}
-          <button onClick={() => nav("book")} style={{
+          <Link to="book" onNavigate={nav} style={{
             background: "#c9973a", color: "#0d1b2a", padding: "13px 20px",
             borderRadius: 4, border: "none", fontSize: 15, fontWeight: 600,
             cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
             marginTop: 12, textAlign: "center",
-          }}>Book an Installation</button>
+          }}>Book an Installation</Link>
         </div>
       )}
     </>
@@ -268,15 +315,15 @@ function HeroSection({ onNavigate }) {
         Trusted appliance installation services based in Edmonton, proudly serving customers across Alberta and BC with quality workmanship and dependable service.
       </p>
       <div ref={btns} style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center" }}>
-        <button onClick={() => onNavigate("book")} style={{
+        <Link to="book" onNavigate={onNavigate} style={{
           background: "#c9973a", color: "#0d1b2a", padding: "14px 32px", borderRadius: 5,
           border: "none", fontWeight: 600, fontSize: 15, cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
-        }}>Book an Installation</button>
-        <button onClick={() => onNavigate("services")} style={{
+        }}>Book an Installation</Link>
+        <Link to="services" onNavigate={onNavigate} style={{
           background: "transparent", color: "#ffffff", border: "1px solid rgba(255,255,255,0.35)",
           padding: "14px 32px", borderRadius: 5, fontWeight: 500, fontSize: 15,
           cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
-        }}>See Our Services</button>
+        }}>See Our Services</Link>
       </div>
       <div ref={stats} style={{
         display: "flex", gap: 52, marginTop: 72,
@@ -337,8 +384,8 @@ function ServicesCards({ onNavigate }) {
         })}
       </div>
       <div style={{ textAlign: "center", marginTop: 48 }}>
-        <button
-          onClick={() => onNavigate("book")}
+        <Link
+          to="book" onNavigate={onNavigate}
           style={{
             background: "#0d1b2a", color: "#ffffff",
             border: "none", padding: "14px 40px",
@@ -348,7 +395,7 @@ function ServicesCards({ onNavigate }) {
           }}
         >
           Book Now →
-        </button>
+        </Link>
       </div>
     </div>
   )
@@ -413,8 +460,8 @@ function HowItWorks({ onNavigate }) {
           ))}
           <div style={{ borderTop: "1px solid #ddd8d0", marginBottom: 28 }} />
 
-          <button
-            onClick={() => onNavigate("book")}
+          <Link
+            to="book" onNavigate={onNavigate}
             style={{
               background: "#0d1b2a", color: "#ffffff",
               padding: "14px 32px", borderRadius: 40,
@@ -422,7 +469,7 @@ function HowItWorks({ onNavigate }) {
               fontSize: 14, fontWeight: 600, letterSpacing: "0.08em",
               textTransform: "uppercase", cursor: "pointer",
             }}
-          >Book Now</button>
+          >Book Now</Link>
         </div>
       </div>
     </div>
@@ -464,10 +511,10 @@ function WhatWeInstall() {
       <div className="jeff-wwi-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center" }}>
         <div ref={textCol}>
           <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>Appliances & More</div>
-          <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px, 4vw, 32px)", color: "#0d1b2a", marginBottom: 16, marginTop: 0 }}>What We Install</h3>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px, 4vw, 32px)", color: "#0d1b2a", marginBottom: 16, marginTop: 0 }}>What We Install</h2>
           <p style={{ fontSize: 15, color: "#6b7c8d", lineHeight: 1.75, marginBottom: 20, marginTop: 0 }}>From kitchen to laundry appliances, our team handles all the hard stuff with precision and care.</p>
           <div className="jeff-wwi-mobilephoto" style={{ display: "none", marginBottom: 20 }}>
-            <img key={mobilePhotoIdx} src={allInstallPhotos[mobilePhotoIdx]} alt="Installation work" style={{ width: "100%", height: 200, objectFit: "cover", borderRadius: 10, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
+            <img key={mobilePhotoIdx} src={allInstallPhotos[mobilePhotoIdx]} alt={photoAlt(allInstallPhotos[mobilePhotoIdx])} width="800" height="600" loading="lazy" style={{ width: "100%", height: 200, objectFit: "cover", borderRadius: 10, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
           </div>
           <div className="jeff-tag-cloud" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             {installTags.map((tag) => (
@@ -476,9 +523,9 @@ function WhatWeInstall() {
           </div>
         </div>
         <div ref={photoCol} className="jeff-wwi-photogrid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-          <img key={photoIndexes[0]} src={allInstallPhotos[photoIndexes[0]]} alt="Installation work" style={{ gridColumn: "1 / -1", width: "100%", height: 220, objectFit: "cover", borderRadius: 8, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
+          <img key={photoIndexes[0]} src={allInstallPhotos[photoIndexes[0]]} alt={photoAlt(allInstallPhotos[photoIndexes[0]])} width="800" height="600" loading="lazy" style={{ gridColumn: "1 / -1", width: "100%", height: 220, objectFit: "cover", borderRadius: 8, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
           {[1, 2].map((slot) => (
-            <img key={`${slot}-${photoIndexes[slot]}`} src={allInstallPhotos[photoIndexes[slot]]} alt="Installation work" style={{ width: "100%", height: 160, objectFit: "cover", borderRadius: 8, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
+            <img key={`${slot}-${photoIndexes[slot]}`} src={allInstallPhotos[photoIndexes[slot]]} alt={photoAlt(allInstallPhotos[photoIndexes[slot]])} width="800" height="600" loading="lazy" style={{ width: "100%", height: 160, objectFit: "cover", borderRadius: 8, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
           ))}
         </div>
       </div>
@@ -503,7 +550,7 @@ function PhotoGallery() {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, maxWidth: 1100, margin: "0 auto" }}>
         {galleryPhotos.map((src, i) => (
-          <img key={i} src={src} alt={`Jeff's Installation - professional appliance installation work in Edmonton`} style={{ width: "100%", height: 200, objectFit: "cover", borderRadius: 6, display: "block" }} />
+          <img key={i} src={src} alt={photoAlt(src)} loading="lazy" style={{ width: "100%", height: 200, objectFit: "cover", borderRadius: 6, display: "block" }} />
         ))}
       </div>
     </div>
@@ -540,7 +587,7 @@ function AboutPage() {
               ))}
             </ul>
           </div>
-          <img ref={bodyRight} src="/images/General4.webp" alt="Edmonton Alberta cityscape - Jeff's Installation serves Edmonton and surrounding areas" loading="lazy" style={{ width: "100%", height: 420, objectFit: "cover", borderRadius: 12, display: "block" }} />
+          <img ref={bodyRight} src="/images/General4.webp" alt={photoAlt("/images/General4.webp")} loading="lazy" style={{ width: "100%", height: 420, objectFit: "cover", borderRadius: 12, display: "block" }} />
         </div>
       </div>
       <div ref={locSection} style={{ background: "#f8f5f0", padding: "80px 5%", textAlign: "center" }}>
@@ -617,7 +664,7 @@ function ContactPage() {
       <div style={{ background: "#f8f5f0", padding: "100px 5% 60px" }}>
         <div className="jeff-contact-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 60, maxWidth: 1000, margin: "0 auto", alignItems: "start" }}>
           <div ref={infoCol}>
-            <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 26, color: "#0d1b2a", marginBottom: 24, marginTop: 0 }}>Contact Details</h3>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 26, color: "#0d1b2a", marginBottom: 24, marginTop: 0 }}>Contact Details</h2>
             {[
               { label: "Email", value: "Jeff.InstallationsLTD@gmail.com", href: "mailto:Jeff.InstallationsLTD@gmail.com" },
               { label: "Phone", value: "(780) 938-1176  |  (780) 938-8004", href: null },
@@ -634,11 +681,11 @@ function ContactPage() {
             ))}
           </div>
           <div ref={formCol} style={{ background: "#ffffff", borderRadius: 14, border: "1px solid #ddd8d0", padding: 40 }}>
-            <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 24, color: "#0d1b2a", marginBottom: 28, marginTop: 0 }}>Request a Booking</h3>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 24, color: "#0d1b2a", marginBottom: 28, marginTop: 0 }}>Request a Booking</h2>
             {submitted ? (
               <div style={{ textAlign: "center", padding: "40px 20px" }}>
                 <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}><GoldCheck size={52} /></div>
-                <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: 22, marginBottom: 12, marginTop: 0 }}>Request Received!</h4>
+                <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 22, marginBottom: 12, marginTop: 0 }}>Request Received!</h3>
                 <p style={{ color: "#6b7c8d", lineHeight: 1.7, margin: 0 }}>Thanks! Jeff's team will be in touch with you within the day.</p>
               </div>
             ) : (
@@ -719,11 +766,11 @@ function ServicesPage({ onNavigate }) {
                         ))}
                       </ul>
                     </div>
-                    <img src={s.image} alt={s.title} style={{ width: "100%", height: 320, objectFit: "cover", borderRadius: 10, display: "block" }} />
+                    <img src={s.image} alt={`${s.title} - appliance installation in Edmonton`} loading="lazy" width="800" height="600" style={{ width: "100%", height: 320, objectFit: "cover", borderRadius: 10, display: "block" }} />
                   </>
                 ) : (
                   <>
-                    <img src={s.image} alt={s.title} style={{ width: "100%", height: 320, objectFit: "cover", borderRadius: 10, display: "block" }} />
+                    <img src={s.image} alt={`${s.title} - appliance installation in Edmonton`} loading="lazy" width="800" height="600" style={{ width: "100%", height: 320, objectFit: "cover", borderRadius: 10, display: "block" }} />
                     <div>
                       <div style={{ fontSize: 14, fontWeight: 600, color: "#c9973a", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>{s.tag}</div>
                       <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 30, color: "#0d1b2a", marginBottom: 14, marginTop: 0 }}>{s.title}</h2>
@@ -747,8 +794,8 @@ function ServicesPage({ onNavigate }) {
       {/* Book Now CTA */}
       <div style={{ textAlign: "center", padding: "60px 5% 80px", background: "#ffffff" }}>
         <p style={{ fontSize: 16, color: "#6b7c8d", marginBottom: 24, marginTop: 0 }}>Ready to get started? Book your installation online in minutes.</p>
-        <button
-          onClick={() => onNavigate("book")}
+        <Link
+          to="book" onNavigate={onNavigate}
           style={{
             background: "#0d1b2a", color: "#ffffff",
             border: "none", padding: "15px 44px",
@@ -758,7 +805,7 @@ function ServicesPage({ onNavigate }) {
           }}
         >
           Book Now →
-        </button>
+        </Link>
       </div>
     </div>
   )
@@ -780,8 +827,10 @@ function Footer({ onNavigate }) {
         {/* Brand */}
         <div>
           <img
-            src="https://images.squarespace-cdn.com/content/v1/6799665bac32f337ec645c92/1765612357840-OST6GM1BR7M33IYC0XUC/public.png?format=1500w"
+            src={LOGO_SRC}
             alt="Jeff's Installation"
+            height="46"
+            loading="lazy"
             style={{ height: 46, marginBottom: 16, display: "block" }}
           />
           <p style={{ fontSize: 14, color: "rgba(255,255,255,0.45)", lineHeight: 1.75, maxWidth: 280, margin: 0 }}>
@@ -791,20 +840,20 @@ function Footer({ onNavigate }) {
 
         {/* Pages */}
         <div>
-          <h4 style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#c9973a", marginBottom: 18, marginTop: 0 }}>Pages</h4>
-          {[["home","Home"],["services","What We Offer"],["about","About"],["contact","Contact"]].map(([page, label]) => (
-            <button key={page} onClick={() => onNavigate(page)} style={{
+          <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#c9973a", marginBottom: 18, marginTop: 0 }}>Pages</p>
+          {[["home","Home"],["services","What We Offer"],["book","Prices & Booking"],["about","About"],["contact","Contact"]].map(([page, label]) => (
+            <Link key={page} to={page} onNavigate={onNavigate} style={{
               display: "block", fontSize: 14, color: "rgba(255,255,255,0.5)",
               background: "none", border: "none", cursor: "pointer",
               padding: "0 0 10px", fontFamily: "'DM Sans', sans-serif",
               textAlign: "left",
-            }}>{label}</button>
+            }}>{label}</Link>
           ))}
         </div>
 
         {/* Contact */}
         <div>
-          <h4 style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#c9973a", marginBottom: 18, marginTop: 0 }}>Contact</h4>
+          <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#c9973a", marginBottom: 18, marginTop: 0 }}>Contact</p>
           <a href="mailto:Jeff.InstallationsLTD@gmail.com" style={{
             display: "block", fontSize: 14, color: "rgba(255,255,255,0.5)",
             textDecoration: "none", marginBottom: 10,
@@ -832,146 +881,6 @@ function Footer({ onNavigate }) {
 }
 
 // ─── Book Page ────────────────────────────────────────────────────────────────
-// ─── Book Page Price Data ─────────────────────────────────────────────────────
-const PRICE_CATEGORIES = [
-  {
-    id: "fridge", title: "Fridge & Waterline Install",
-    images: [
-      "/images/Fridge.webp",
-      "/images/Fridge2.webp",
-    ],
-    photoLabels: ["Standard Fridge", "Panel-Ready Fridge"],
-    waterline: true,
-    includes: ["Deliver & position fridge", "Connect waterline for ice maker", "Level and secure unit", "Test ice maker & water dispenser"],
-    note: "Panel-ready and built-in fridge installs available — contact us for a custom quote.",
-    items: [
-      { label: "Fridge Installation (No Water Hookup)", price: 30 },
-      { label: "Fridge with Waterline Installation", price: 105 },
-    ],
-  },
-  {
-    id: "dishwasher", title: "Dishwasher Installation",
-    images: [
-      "/images/Dishwasher.webp",
-      "/images/Dishwasher2.webp",
-      "/images/Dishwasher3.webp",
-      "/images/Dishwasher4.webp",
-    ],
-    photoLabels: ["Dishwasher", "Install View", "Panel Dishwasher", "Detail View"],
-    includes: ["Disconnect & remove old unit", "Connect water supply & drain lines", "Secure and level dishwasher", "Test full cycle before leaving"],
-    note: "Corner cabinet setup: additional charge applies.",
-    items: [
-      { label: "Dishwasher Installation", price: 172 },
-    ],
-  },
-  {
-    id: "microwave", title: "Microwave Installation",
-    images: [
-      "/images/MicrowaveOTR.webp",
-      "/images/Trim-Kit-Microwave.webp",
-    ],
-    photoLabels: ["OTR Microwave", "Trim-Kit / Built-In"],
-    includes: ["Remove existing unit", "Mount & secure over-range microwave", "Install trim kit if required", "Test all functions"],
-    note: "Built-in microwave and trim kit installs also available.",
-    items: [
-      { label: "OTR Microwave Installation", price: 124 },
-      { label: "Built-In Microwave / Trim Kit Installation", price: 100 },
-    ],
-  },
-  {
-    id: "range", title: "Gas & Electric Range",
-    images: [
-      "/images/Gas-Range.webp",
-      "/images/Electric-Range.webp",
-    ],
-    photoLabels: ["Gas Range", "Electric Range"],
-    includes: ["Disconnect & remove old unit", "Position and level range", "Connect gas or electrical supply", "Test all burners and oven functions"],
-    note: "Gas line modifications are not included and may require a licensed gas fitter.",
-    items: [
-      { label: "Gas Stove Installation", price: 163 },
-      { label: "Electric Stove Installation", price: 30 },
-    ],
-  },
-  {
-    id: "hoodfan", title: "Hood Fan Installation",
-    images: [
-      "/images/Under-Cabinet-Hood-Fan.webp",
-      "/images/Insert-Hood-Fan.webp",
-    ],
-    photoLabels: ["Under-Cabinet Hood", "Insert Hood Fan"],
-    includes: ["Chimney, island, insert & under-cabinet hood fans", "Ductwork connection", "Secure mounting", "Test fan speeds & lighting"],
-    note: "Custom chimney hood installs available — pricing varies.",
-    items: [
-      { label: "Under-Cabinet Hood Fan Installation", price: 120 },
-      { label: "Insert Hood Fan Installation", price: 152 },
-      { label: "Chimney Hood Fan Installation", price: 295 },
-      { label: "Island Hood Fan Installation", price: 425 },
-    ],
-  },
-  {
-    id: "cooktop", title: "Cook Top Installation",
-    images: [
-      "/images/Gas-CookTop.webp",
-      "/images/Electric-Cooktop.webp",
-    ],
-    photoLabels: ["Gas Cooktop", "Electric Cooktop"],
-    includes: ["Gas or electric cooktop installation", "Cutout & sealing", "Connect supply lines", "Full safety test"],
-    note: "Gas line modifications are not included and may require a licensed gas fitter.",
-    items: [
-      { label: "Cooktop Installation Gas", price: 160 },
-      { label: "Cooktop Installation Electric", price: 110 },
-    ],
-  },
-  {
-    id: "walloven", title: "Wall Oven",
-    images: [
-      "/images/Wall-Oven.webp",
-      "/images/Double-Wall-Oven.webp",
-    ],
-    photoLabels: ["Single Wall Oven", "Double Wall Oven"],
-    includes: ["Single or double wall oven installation", "Electrical connection", "Secure in cabinet cutout", "Test all oven functions"],
-    note: "Cabinet modifications are not included in standard pricing.",
-    items: [
-      { label: "Wall Oven Installation", price: 160 },
-      { label: "Double Wall Oven Installation", price: 220 },
-    ],
-  },
-  {
-    id: "laundry", title: "Washer & Dryer",
-    images: [
-      "/images/Washer-and-Dryer-Stacked.webp",
-      "/images/Washer-and-dryer-sidebyside.webp",
-    ],
-    photoLabels: ["Stacked Unit", "Side by Side"],
-    includes: ["Washer & dryer hookup", "Connect water supply & drain", "Vent connection for dryers", "Level and test both units"],
-    note: "Stacking washer & dryer: +$60. Venting modifications are an additional charge.",
-    items: [
-      { label: "Washer & Dryer Installation", price: 173 },
-      { label: "Gas Washer & Dryer Installation", price: 183 },
-    ],
-  },
-  {
-    id: "tvmount", title: "TV Mounting",
-    images: ["/images/General.webp"],
-    includes: ["Mount TV securely to wall", "Locate studs & level bracket", "Tidy cable routing where possible", "Test TV once mounted"],
-    note: "Wall bracket supplied by customer. Concealed in-wall wiring is quoted separately.",
-    items: [
-      { label: "TV Mount Installation", price: 110 },
-    ],
-  },
-]
-
-// ─── Additional Services & Trip Charges ───────────────────────────────────────
-const ADDITIONAL_TITLE = "Additional Services"
-const HAUL_AWAY = { label: "Haul Away Old Appliance", price: 30 }
-const ADDITIONAL_SERVICES = [
-  HAUL_AWAY,
-  { label: "Stacking Washer & Dryer", price: 60 },
-  { label: "Water & Drain Line Extension", price: 150 },
-  { label: "Relocate Appliance to Another Unit (per appliance)", price: 10 },
-]
-const TRIP_CHARGE = 60
-const TRIP_CHARGE_AREAS = ["Sherwood Park", "St. Albert", "Leduc", "Stony Plain", "Spruce Grove", "Fort Saskatchewan"]
 
 // ─── Price Card (extracted so useState hook works per card) ───────────────────
 function PriceCard({ cat, isSelected, toggleItem, setDetailModal }) {
@@ -1415,6 +1324,25 @@ function BookPage({ onNavigate }) {
 // ─── Reviews Section (Elfsight) ──────────────────────────────────────────────
 function ReviewsSection() {
   const headerRef = useReveal("reveal", 0)
+  const widgetRef = useRef(null)
+
+  useEffect(() => {
+    const el = widgetRef.current
+    if (!el) return
+    const load = () => {
+      if (document.querySelector('script[src="https://elfsightcdn.com/platform.js"]')) return
+      const script = document.createElement("script")
+      script.src = "https://elfsightcdn.com/platform.js"
+      script.async = true
+      document.body.appendChild(script)
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { load(); observer.disconnect() } },
+      { rootMargin: "600px 0px" }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <div style={{ background: "#f8f5f0", padding: "100px 5%", fontFamily: "'DM Sans', sans-serif" }}>
@@ -1422,7 +1350,7 @@ function ReviewsSection() {
         <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>Customer Reviews</div>
         <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 42px)", color: "#0d1b2a", margin: 0 }}>What Our Customers Say</h2>
       </div>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+      <div ref={widgetRef} style={{ maxWidth: 1100, margin: "0 auto", minHeight: 320 }}>
         <div
           className="elfsight-app-99714d21-023e-405f-8f3f-781dea6c3cfe"
           data-elfsight-app-lazy
@@ -1432,17 +1360,69 @@ function ReviewsSection() {
   )
 }
 
+// ─── FAQ (mirrored in FAQPage JSON-LD via seo.js) ─────────────────────────────
+function FAQSection({ onNavigate }) {
+  const headerRef = useReveal("reveal", 0)
+  return (
+    <section style={{ background: "#ffffff", padding: "90px 5%", fontFamily: "'DM Sans', sans-serif" }}>
+      <div style={{ maxWidth: 820, margin: "0 auto" }}>
+        <div ref={headerRef} style={{ textAlign: "center", marginBottom: 40 }}>
+          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>FAQ</div>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 42px)", color: "#0d1b2a", margin: 0 }}>Appliance Installation Questions</h2>
+        </div>
+        {FAQS.map((f) => (
+          <details key={f.q} style={{ borderTop: "1px solid #ddd8d0", padding: "18px 0" }}>
+            <summary style={{ cursor: "pointer", listStyle: "none" }}>
+              <h3 style={{ display: "inline", fontFamily: "'DM Sans', sans-serif", fontSize: 16, fontWeight: 600, color: "#0d1b2a", margin: 0 }}>{f.q}</h3>
+            </summary>
+            <p style={{ fontSize: 15, color: "#6b7c8d", lineHeight: 1.75, margin: "12px 0 0" }}>{f.a}</p>
+          </details>
+        ))}
+        <div style={{ borderTop: "1px solid #ddd8d0", paddingTop: 28, textAlign: "center" }}>
+          <Link to="book" onNavigate={onNavigate} style={{ color: "#c9973a", fontWeight: 600, fontSize: 15 }}>See the full appliance installation price list →</Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function NotFoundPage({ onNavigate }) {
+  return (
+    <div style={{ background: "#0d1b2a", padding: "140px 5% 120px", textAlign: "center", fontFamily: "'DM Sans', sans-serif" }}>
+      <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(32px, 5vw, 52px)", color: "#ffffff", margin: "0 0 16px" }}>Page Not Found</h1>
+      <p style={{ fontSize: 16, color: "rgba(255,255,255,0.6)", margin: "0 0 32px" }}>Sorry, that page doesn't exist.</p>
+      <Link to="home" onNavigate={onNavigate} style={{ background: "#c9973a", color: "#0d1b2a", padding: "13px 28px", borderRadius: 5, fontWeight: 600, fontSize: 15 }}>Back to Home</Link>
+    </div>
+  )
+}
+
 // ─── ROOT APP ─────────────────────────────────────────────────────────────────
-export default function App() {
-  const [page, setPage] = useState("home")
+// initialPath is passed when prerendering at build time (scripts/prerender.mjs).
+export default function App({ initialPath }) {
+  const [page, setPage] = useState(() => pageFromPath(initialPath ?? window.location.pathname))
+
+  useEffect(() => {
+    const onPop = () => setPage(pageFromPath(window.location.pathname))
+    window.addEventListener("popstate", onPop)
+    return () => window.removeEventListener("popstate", onPop)
+  }, [])
+
+  useEffect(() => {
+    const meta = PAGE_META[page]
+    document.title = meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description)
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical && ROUTES[page]) canonical.setAttribute("href", `https://www.jeffsinstallation.ca${ROUTES[page]}`)
+  }, [page])
 
   const navigate = (p) => {
+    if (ROUTES[p] && window.location.pathname !== ROUTES[p]) window.history.pushState({}, "", ROUTES[p])
     setPage(p)
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
   return ( 
-    <div lang="en" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+    <div style={{ fontFamily: "'DM Sans', sans-serif" }}>
       <NavBar onNavigate={navigate} />
       <main style={{ paddingTop: 70 }}>
         {page === "home" && (
@@ -1452,12 +1432,14 @@ export default function App() {
             <HowItWorks onNavigate={navigate} />
             <WhatWeInstall />
             <ReviewsSection />
+            <FAQSection onNavigate={navigate} />
           </>
         )}
         {page === "services" && <ServicesPage onNavigate={navigate} />}
         {page === "about" && <AboutPage />}
         {page === "contact" && <ContactPage />}
         {page === "book" && <BookPage onNavigate={navigate} />}
+        {page === "notfound" && <NotFoundPage onNavigate={navigate} />}
       </main>
       <Footer onNavigate={navigate} />
     </div>
