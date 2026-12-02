@@ -845,8 +845,8 @@ const PRICE_CATEGORIES = [
     includes: ["Deliver & position fridge", "Connect waterline for ice maker", "Level and secure unit", "Test ice maker & water dispenser"],
     note: "Panel-ready and built-in fridge installs available — contact us for a custom quote.",
     items: [
-      { label: "Refrigerator Detail", price: 20 },
-      { label: "Refrigerator with Waterline Installation", price: 120 },
+      { label: "Fridge Installation (No Water Hookup)", price: 30 },
+      { label: "Fridge with Waterline Installation", price: 105 },
     ],
   },
   {
@@ -861,8 +861,7 @@ const PRICE_CATEGORIES = [
     includes: ["Disconnect & remove old unit", "Connect water supply & drain lines", "Secure and level dishwasher", "Test full cycle before leaving"],
     note: "Corner cabinet setup: additional charge applies.",
     items: [
-      { label: "Dishwasher Installation with Waterline", price: 160 },
-      { label: "Dishwasher Installation without Waterline", price: 140 },
+      { label: "Dishwasher Installation", price: 172 },
     ],
   },
   {
@@ -875,8 +874,8 @@ const PRICE_CATEGORIES = [
     includes: ["Remove existing unit", "Mount & secure over-range microwave", "Install trim kit if required", "Test all functions"],
     note: "Built-in microwave and trim kit installs also available.",
     items: [
-      { label: "OTR Microwave Installation", price: 100 },
-      { label: "Built-In Microwave / Trim Kit Installation", price: 110 },
+      { label: "OTR Microwave Installation", price: 124 },
+      { label: "Built-In Microwave / Trim Kit Installation", price: 100 },
     ],
   },
   {
@@ -889,8 +888,8 @@ const PRICE_CATEGORIES = [
     includes: ["Disconnect & remove old unit", "Position and level range", "Connect gas or electrical supply", "Test all burners and oven functions"],
     note: "Gas line modifications are not included and may require a licensed gas fitter.",
     items: [
-      { label: "Gas Range Installation", price: 95 },
-      { label: "Electric Range Installation", price: 20 },
+      { label: "Gas Stove Installation", price: 163 },
+      { label: "Electric Stove Installation", price: 30 },
     ],
   },
   {
@@ -900,12 +899,13 @@ const PRICE_CATEGORIES = [
       "/images/Insert-Hood-Fan.webp",
     ],
     photoLabels: ["Under-Cabinet Hood", "Insert Hood Fan"],
-    includes: ["Chimney, insert & under-cabinet hood fans", "Ductwork connection", "Secure mounting", "Test fan speeds & lighting"],
+    includes: ["Chimney, island, insert & under-cabinet hood fans", "Ductwork connection", "Secure mounting", "Test fan speeds & lighting"],
     note: "Custom chimney hood installs available — pricing varies.",
     items: [
-      { label: "Under-Cabinet Hood Fan Installation", price: 110 },
-      { label: "Chimney Hood Fan Installation", price: 280 },
-      { label: "Insert Hood Fan Installation", price: 110 },
+      { label: "Under-Cabinet Hood Fan Installation", price: 120 },
+      { label: "Insert Hood Fan Installation", price: 152 },
+      { label: "Chimney Hood Fan Installation", price: 295 },
+      { label: "Island Hood Fan Installation", price: 425 },
     ],
   },
   {
@@ -933,7 +933,7 @@ const PRICE_CATEGORIES = [
     note: "Cabinet modifications are not included in standard pricing.",
     items: [
       { label: "Wall Oven Installation", price: 160 },
-      { label: "Double-Wall Oven", price: 200 },
+      { label: "Double Wall Oven Installation", price: 220 },
     ],
   },
   {
@@ -944,15 +944,34 @@ const PRICE_CATEGORIES = [
     ],
     photoLabels: ["Stacked Unit", "Side by Side"],
     includes: ["Washer & dryer hookup", "Connect water supply & drain", "Vent connection for dryers", "Level and test both units"],
-    note: "Gas dryer connections available. Venting modifications are an additional charge.",
+    note: "Stacking washer & dryer: +$60. Venting modifications are an additional charge.",
     items: [
-      { label: "Stacked", price: 160 },
-      { label: "Side by Side", price: 120 },
-      { label: "Gas Stacked", price: 180 },
-      { label: "Gas Side by Side", price: 180 },
+      { label: "Washer & Dryer Installation", price: 173 },
+      { label: "Gas Washer & Dryer Installation", price: 183 },
+    ],
+  },
+  {
+    id: "tvmount", title: "TV Mounting",
+    images: ["/images/General.webp"],
+    includes: ["Mount TV securely to wall", "Locate studs & level bracket", "Tidy cable routing where possible", "Test TV once mounted"],
+    note: "Wall bracket supplied by customer. Concealed in-wall wiring is quoted separately.",
+    items: [
+      { label: "TV Mount Installation", price: 110 },
     ],
   },
 ]
+
+// ─── Additional Services & Trip Charges ───────────────────────────────────────
+const ADDITIONAL_TITLE = "Additional Services"
+const HAUL_AWAY = { label: "Haul Away Old Appliance", price: 30 }
+const ADDITIONAL_SERVICES = [
+  HAUL_AWAY,
+  { label: "Stacking Washer & Dryer", price: 60 },
+  { label: "Water & Drain Line Extension", price: 150 },
+  { label: "Relocate Appliance to Another Unit (per appliance)", price: 10 },
+]
+const TRIP_CHARGE = 60
+const TRIP_CHARGE_AREAS = ["Sherwood Park", "St. Albert", "Leduc", "Stony Plain", "Spruce Grove", "Fort Saskatchewan"]
 
 // ─── Price Card (extracted so useState hook works per card) ───────────────────
 function PriceCard({ cat, isSelected, toggleItem, setDetailModal }) {
@@ -1046,6 +1065,12 @@ function BookPage({ onNavigate }) {
   }
   const isSelected = (catTitle, item) => !!selectedItems.find(i => i.key === `${catTitle}__${item.label}`)
   const total = selectedItems.reduce((sum, i) => sum + i.price, 0)
+  const haulSelected = isSelected(ADDITIONAL_TITLE, HAUL_AWAY)
+  const haulAnswer = haulSelected ? "yes" : haulawy === "no" ? "no" : null
+  const setHaulAnswer = (v) => {
+    if ((v === "yes") !== haulSelected) toggleItem(ADDITIONAL_TITLE, HAUL_AWAY)
+    setHaulawy(v)
+  }
 
   const handleSubmit = async () => {
     if (!form.name || !form.phone || !form.email || !form.address) {
@@ -1074,7 +1099,7 @@ function BookPage({ onNavigate }) {
           preferred_date: form.date || "Not specified",
           services_requested: servicesText,
           estimated_total: `$${total}`,
-          haul_away_needed: haulawy || "Not specified",
+          haul_away_needed: haulAnswer || "Not specified",
           existing_hookups_ready: hookups || "Not specified",
           model_number: form.model || "Not provided",
           notes: form.notes || "None",
@@ -1169,6 +1194,44 @@ function BookPage({ onNavigate }) {
               </div>
             </div>
           </div>
+
+          {/* Additional Services & Trip Charge */}
+          <div className="extras-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20, marginTop: 28 }}>
+            <div style={{ border: "1px solid #ddd8d0", borderRadius: 12, overflow: "hidden" }}>
+              <div style={{ background: "#0d1b2a", padding: "12px 18px" }}>
+                <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 16, color: "#ffffff", margin: 0 }}>{ADDITIONAL_TITLE}</h3>
+              </div>
+              {ADDITIONAL_SERVICES.map((item, i) => {
+                const sel = isSelected(ADDITIONAL_TITLE, item)
+                return (
+                  <div key={item.label} onClick={() => toggleItem(ADDITIONAL_TITLE, item)}
+                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "13px 18px", borderBottom: i < ADDITIONAL_SERVICES.length - 1 ? "1px solid #f0ece6" : "none", cursor: "pointer", background: sel ? "rgba(201,151,58,0.06)" : "#ffffff", transition: "background 0.15s" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                      <div style={{ width: 19, height: 19, borderRadius: 4, flexShrink: 0, border: sel ? "2px solid #c9973a" : "2px solid #ddd8d0", background: sel ? "#c9973a" : "#ffffff", display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.15s" }}>
+                        {sel && <svg width="10" height="10" viewBox="0 0 10 10"><polyline points="1,5 3.5,8 9,2" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+                      </div>
+                      <span style={{ fontSize: 14, color: "#1c2b3a", fontWeight: sel ? 600 : 400, lineHeight: 1.4 }}>{item.label}</span>
+                    </div>
+                    <span style={{ fontSize: 15, fontWeight: 700, color: "#0d1b2a", whiteSpace: "nowrap" }}>${item.price}</span>
+                  </div>
+                )
+              })}
+            </div>
+            <div style={{ border: "1px solid #ddd8d0", borderRadius: 12, overflow: "hidden" }}>
+              <div style={{ background: "#0d1b2a", padding: "12px 18px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 16, color: "#ffffff", margin: 0 }}>Trip Charge</h3>
+                <span style={{ fontSize: 15, fontWeight: 700, color: "#e4b86a" }}>${TRIP_CHARGE}</span>
+              </div>
+              <div style={{ padding: "16px 18px" }}>
+                <p style={{ fontSize: 14, color: "#6b7c8d", lineHeight: 1.6, margin: "0 0 12px" }}>A ${TRIP_CHARGE} trip charge applies to installations in:</p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                  {TRIP_CHARGE_AREAS.map((a) => (
+                    <span key={a} style={{ fontSize: 13, color: "#0d1b2a", background: "#f8f5f0", border: "1px solid #ede9e2", borderRadius: 20, padding: "5px 12px" }}>{a}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1246,8 +1309,8 @@ function BookPage({ onNavigate }) {
               <div style={{ marginBottom: 16 }}>
                 <label style={labelStyle}>Haul-away needed?</label>
                 <div style={{ display: "flex", gap: 10 }}>
-                  <ToggleBtn value="yes" current={haulawy} onClick={setHaulawy}>Yes</ToggleBtn>
-                  <ToggleBtn value="no" current={haulawy} onClick={setHaulawy}>No</ToggleBtn>
+                  <ToggleBtn value="yes" current={haulAnswer} onClick={setHaulAnswer}>Yes (+$30)</ToggleBtn>
+                  <ToggleBtn value="no" current={haulAnswer} onClick={setHaulAnswer}>No</ToggleBtn>
                 </div>
               </div>
               <div style={{ marginBottom: 22 }}>
