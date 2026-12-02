@@ -5,15 +5,15 @@
 import { PRICE_CATEGORIES, ADDITIONAL_SERVICES, TRIP_CHARGE, TRIP_CHARGE_AREAS } from "./prices.js"
 
 export const SITE = {
-  url: "https://www.jeffsinstallation.ca",
+  url: "https://jeffsinstallation.ca",
   name: "Jeff's Installation LTD",
   shortName: "Jeff's Installation",
   phone: "+1-780-938-1176",
   phoneDisplay: "(780) 938-1176",
   phones: ["+1-780-938-1176", "+1-780-938-8004"],
   email: "Jeff.InstallationsLTD@gmail.com",
-  logo: "https://www.jeffsinstallation.ca/apple-touch-icon.png",
-  ogImage: "https://www.jeffsinstallation.ca/og-image.jpg",
+  logo: "https://jeffsinstallation.ca/apple-touch-icon.png",
+  ogImage: "https://jeffsinstallation.ca/og-image.jpg",
   areas: ["Edmonton", "Calgary", "Kelowna"],
 }
 

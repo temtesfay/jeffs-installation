@@ -1412,7 +1412,7 @@ export default function App({ initialPath }) {
     document.title = meta.title
     document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description)
     const canonical = document.querySelector('link[rel="canonical"]')
-    if (canonical && ROUTES[page]) canonical.setAttribute("href", `https://www.jeffsinstallation.ca${ROUTES[page]}`)
+    if (canonical && ROUTES[page]) canonical.setAttribute("href", `https://jeffsinstallation.ca${ROUTES[page]}`)
   }, [page])
 
   const navigate = (p) => {
