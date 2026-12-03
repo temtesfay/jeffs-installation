@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "eyebrow": "What We Offer",
+    "heading": "Professional Installation Services",
+    "intro": "At Jeff's Installation LTD, we provide seamless appliance installation for homeowners, builders, realtors, and property managers across Alberta and BC."
+  },
+  "bannerHighlight": "1-Year Installation Warranty",
+  "bannerText": "on all services · Edmonton · Calgary · Kelowna · Same-day availability",
+  "rows": [
+    {
+      "tag": "Homeowners",
+      "title": "Standard Installation",
+      "description": "Designed for single buyers, whether installing one appliance or multiple. We handle setup, testing, and verification — all in one visit.",
+      "image": "/images/General2.webp",
+      "items": [
+        "Professional appliance installation",
+        "Testing and verification of every install",
+        "On-time, reliable service",
+        "No hidden fees"
+      ]
+    },
+    {
+      "tag": "Builders · Realtors · Property Managers",
+      "title": "Multi-Family Installation",
+      "description": "From 3-suite townhouses to 550+ unit towers, our team has successfully delivered countless kitchen installations across Western Canada.",
+      "image": "/images/General5.webp",
+      "items": [
+        "Competitive bulk pricing",
+        "On-site measuring and scoping",
+        "No hidden fees — ever"
+      ]
+    },
+    {
+      "tag": "Specialty",
+      "title": "Built-In, Panel Appliance & Bundle Packages",
+      "description": "When Jeff's Installation installs the appliance and the panels together, you get that flawless seamless look — done right by professionals.",
+      "image": "/images/General.webp",
+      "items": [
+        "Custom panel installs",
+        "Microwave trim kits",
+        "Corner cabinet dishwasher setup",
+        "Seamless flush-fit finishes",
+        "Built-in fridges"
+      ]
+    }
+  ],
+  "ctaText": "Ready to get started? Book your installation online in minutes."
+}

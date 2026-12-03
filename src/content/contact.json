@@ -1,0 +1,14 @@
+{
+  "hero": {
+    "eyebrow": "Get in Touch",
+    "heading": "Let's Get You Booked",
+    "intro": "Fill out the form and we'll get back to you within the day. Same-day availability often possible."
+  },
+  "serviceOptions": [
+    "Standard Installation",
+    "Multi-Family Installation",
+    "Custom / Free Quote",
+    "Panel Appliances"
+  ],
+  "thankYou": "Thanks! Jeff's team will be in touch with you within the day."
+}

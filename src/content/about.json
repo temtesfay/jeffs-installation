@@ -1,0 +1,29 @@
+{
+  "hero": {
+    "eyebrow": "Who We Are",
+    "heading": "Local, Trusted, Experienced",
+    "intro": "A locally owned installation company with 5 years of experience serving homeowners, builders, and property managers across Western Canada."
+  },
+  "heading": "Built on Quality & Reliability",
+  "paragraphs": [
+    "At Jeff's Installation, we're an energetic, detail-oriented team that takes pride in every install we complete. From single fridges to full multi-unit kitchen buildouts, we show up on time and get it done right the first time.",
+    "We work with homeowners, builders, realtors, and property managers across Alberta and British Columbia — delivering seamless, efficient service every step of the way."
+  ],
+  "whyItems": [
+    "Professional, detail-oriented team",
+    "On-time, reliable service",
+    "Skilled with modern and smart appliances",
+    "Customer-first approach",
+    "Competitive, transparent pricing"
+  ],
+  "image": "/images/General4.webp",
+  "locations": {
+    "eyebrow": "Where We Work",
+    "heading": "Serving Alberta & BC",
+    "cities": [
+      "Edmonton, AB",
+      "Calgary, AB",
+      "Kelowna, BC"
+    ]
+  }
+}

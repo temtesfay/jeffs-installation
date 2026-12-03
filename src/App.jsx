@@ -1,7 +1,15 @@
 // JEFF'S INSTALLATION — App Component
 
 import { useState, useEffect, useRef } from "react"
-import { PRICE_CATEGORIES, ADDITIONAL_TITLE, HAUL_AWAY, ADDITIONAL_SERVICES, TRIP_CHARGE, TRIP_CHARGE_AREAS } from "./prices.js"
+import { PRICE_PAGE, PRICE_CATEGORIES, ADDITIONAL_TITLE, HAUL_AWAY, ADDITIONAL_SERVICES, TRIP_CHARGE, TRIP_CHARGE_AREAS } from "./prices.js"
+// Editable content — changed through the admin page (/admin), stored in src/content/*.json
+import home from "./content/home.json"
+import servicesContent from "./content/services.json"
+import about from "./content/about.json"
+import contact from "./content/contact.json"
+import business from "./content/business.json"
+
+const telHref = (phone) => "tel:" + phone.replace(/\D/g, "")
 import { ROUTES, PAGE_META, FAQS, pageFromPath } from "./seo.js"
 
 const LOGO_SRC = "https://images.squarespace-cdn.com/content/v1/6799665bac32f337ec645c92/1765612357840-OST6GM1BR7M33IYC0XUC/public.png?format=100w"
@@ -304,17 +312,17 @@ function HeroSection({ onNavigate }) {
         background: "rgba(201,151,58,0.15)", border: "1px solid rgba(201,151,58,0.4)",
         color: "#e4b86a", fontSize: 12, fontWeight: 600, letterSpacing: "0.12em",
         textTransform: "uppercase", padding: "6px 16px", borderRadius: 20, marginBottom: 28,
-      }}>Serving Edmonton · Calgary · Kelowna</div>
+      }}>{home.hero.badge}</div>
       <h1 ref={heading} style={{
         fontFamily: "'Playfair Display', serif",
         fontSize: "clamp(38px, 6vw, 72px)", color: "#ffffff",
         lineHeight: 1.12, marginBottom: 24, maxWidth: 800, marginTop: 0,
       }}>
-        Appliance Installation<br />
-        <span style={{ color: "#c9973a" }}>Done Right.</span>
+        {home.hero.titleLine1}<br />
+        <span style={{ color: "#c9973a" }}>{home.hero.titleLine2}</span>
       </h1>
       <p ref={sub} style={{ color: "rgba(255,255,255,0.65)", fontSize: 18, maxWidth: 560, lineHeight: 1.7, marginBottom: 44 }}>
-        Trusted appliance installation services based in Edmonton, proudly serving customers across Alberta and BC with quality workmanship and dependable service.
+        {home.hero.subtitle}
       </p>
       <div ref={btns} style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center" }}>
         <Link to="book" onNavigate={onNavigate} style={{
@@ -332,7 +340,7 @@ function HeroSection({ onNavigate }) {
         borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 44,
         flexWrap: "wrap", justifyContent: "center",
       }}>
-        {[["5+","Years Experience"],["1yr","Install Warranty"],["3","Cities Served"],["0","Hidden Fees"]].map(([num, label]) => (
+        {home.hero.stats.map(({ number: num, label }) => (
           <div key={label} style={{ textAlign: "center" }}>
             <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 34, color: "#c9973a", lineHeight: 1, marginBottom: 6 }}>{num}</div>
             <div style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", letterSpacing: "0.05em" }}>{label}</div>
@@ -344,20 +352,16 @@ function HeroSection({ onNavigate }) {
 }
 
 // ─── Services Cards ───────────────────────────────────────────────────────────
-const servicesData = [
-  { tag: "Homeowners", title: "Standard Installation", description: "Designed for single buyers — whether installing one appliance or an entire home setup.", image: "/images/General2.webp", items: ["Professional appliance installation","Testing and verification included","On-time, reliable service"] },
-  { tag: "Builders & Realtors", title: "Multi-Family Installation", description: "Targeted for developers, realtors, and property managers needing bulk installation services.", image: "/images/General5.webp", items: ["Competitive bulk pricing","On-site measuring","No hidden fees"] },
-  { tag: "Custom", title: "Custom Services", description: "Contact us for a free quote on specialty or non-standard installations. Whether your project involves built-in appliances, waterline or drain extensions, venting modifications, custom panels, or unique installation requirements, we can review the details and provide a solution tailored to your setup.", image: "/images/General.webp", items: ["Custom quotes for specialty installations","Standard and built-in appliance solutions","Guidance on additional requirements and modifications","Competitive pricing with professional workmanship"], footer: "Send us your model numbers or a few photos, and we'll help get you sorted." },
-]
+const servicesData = home.packages.cards
 
 function ServicesCards({ onNavigate }) {
   const header = useReveal("reveal", 0)
   return (
     <div style={{ background: "#f8f5f0", padding: "100px 5%", fontFamily: "'DM Sans', sans-serif" }}>
       <div ref={header} style={{ textAlign: "center", marginBottom: 64 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>Our Services</div>
-        <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 44px)", color: "#0d1b2a", lineHeight: 1.2, margin: 0 }}>Tailored Installation Packages</h2>
-        <p style={{ fontSize: 17, color: "#56677a", maxWidth: 520, margin: "16px auto 0", lineHeight: 1.7 }}>Whether you're a homeowner, realtor, or property manager, we have a package that fits.</p>
+        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>{home.packages.eyebrow}</div>
+        <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 44px)", color: "#0d1b2a", lineHeight: 1.2, margin: 0 }}>{home.packages.heading}</h2>
+        <p style={{ fontSize: 17, color: "#56677a", maxWidth: 520, margin: "16px auto 0", lineHeight: 1.7 }}>{home.packages.intro}</p>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 28, maxWidth: 1100, margin: "0 auto" }}>
         {servicesData.map((s, idx) => {
@@ -402,24 +406,7 @@ function ServicesCards({ onNavigate }) {
     </div>
   )
 }
-const howItWorksItems = [
-  {
-    title: "How Booking Works",
-    content: "Select your services on our pricing page and submit a booking request. No payment is collected upfront — we'll review your request and follow up within the day to confirm pricing, scheduling, and any project details.",
-  },
-  {
-    title: "Lead Times & Scheduling",
-    content: "We typically book installs within 1–3 business days of your request. Same-day availability is often possible. Once we confirm your appliance details and location, we'll lock in a time that works for you.",
-  },
-  {
-    title: "Customization",
-    content: "Every home is different. If your project involves non-standard cabinet sizes, unusual configurations, or built-in appliances, just let us know. We'll assess the requirements and provide a tailored solution before any work begins.",
-  },
-  {
-    title: "Additional Charges & Labour",
-    content: "Standard pricing applies when existing hookups are in place and no modifications are needed. Additional charges may apply for waterline extensions, venting, electrical work, or cabinet modifications. We'll always be transparent about costs upfront.",
-  },
-]
+const howItWorksItems = home.howItWorks.items
 
 function HowItWorks({ onNavigate }) {
   const [openIndex, setOpenIndex] = useState(0)
@@ -434,15 +421,15 @@ function HowItWorks({ onNavigate }) {
         <img
           ref={imgCol}
           className="jeff-hiw-img"
-          src="/images/General.webp"
+          src={home.howItWorks.image}
           alt="Completed kitchen appliance installation in Edmonton"
           loading="lazy"          style={{ width: "100%", height: 480, objectFit: "cover", borderRadius: 12, display: "block" }}
         />
 
         {/* Right — accordion */}
         <div ref={textCol} className="jeff-hiw-text">
-          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>Process</div>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px, 4vw, 42px)", color: "#0d1b2a", marginBottom: 36, marginTop: 0 }}>How It Works</h2>
+          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>{home.howItWorks.eyebrow}</div>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px, 4vw, 42px)", color: "#0d1b2a", marginBottom: 36, marginTop: 0 }}>{home.howItWorks.heading}</h2>
 
           {howItWorksItems.map((item, i) => (
             <div key={i} style={{ borderTop: "1px solid #ddd8d0" }}>
@@ -479,16 +466,9 @@ function HowItWorks({ onNavigate }) {
 }
 
 // ─── What We Install ──────────────────────────────────────────────────────────
-const installTags = ["Dishwashers","Over-range Microwaves","Wall Ovens","Gas & Electric Ranges","Cooktops","Hood Fans","Refrigerators","Washers & Dryers","Panel Appliances"]
-
-const allInstallPhotos = [
-  "/images/General.webp",
-  "/images/General2.webp",
-  "/images/General3.webp",
-  "/images/Dishwasher.webp",
-  "/images/Washer-and-Dryer-Stacked.webp",
-  "/images/General4.webp",
-]
+const installTags = home.whatWeInstall.tags
+const allInstallPhotos = home.whatWeInstall.photos.length ? home.whatWeInstall.photos : ["/images/General.webp"]
+const photoAt = (i) => allInstallPhotos[i % allInstallPhotos.length]
 
 function WhatWeInstall() {
   const textCol = useReveal("reveal-left", 0)
@@ -512,11 +492,11 @@ function WhatWeInstall() {
     <div style={{ background: "#ffffff", padding: "80px 5% 60px", fontFamily: "'DM Sans', sans-serif" }}>
       <div className="jeff-wwi-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center" }}>
         <div ref={textCol}>
-          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>Appliances & More</div>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px, 4vw, 32px)", color: "#0d1b2a", marginBottom: 16, marginTop: 0 }}>What We Install</h2>
-          <p style={{ fontSize: 15, color: "#56677a", lineHeight: 1.75, marginBottom: 20, marginTop: 0 }}>From kitchen to laundry appliances, our team handles all the hard stuff with precision and care.</p>
+          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>{home.whatWeInstall.eyebrow}</div>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px, 4vw, 32px)", color: "#0d1b2a", marginBottom: 16, marginTop: 0 }}>{home.whatWeInstall.heading}</h2>
+          <p style={{ fontSize: 15, color: "#56677a", lineHeight: 1.75, marginBottom: 20, marginTop: 0 }}>{home.whatWeInstall.text}</p>
           <div className="jeff-wwi-mobilephoto" style={{ display: "none", marginBottom: 20 }}>
-            <img key={mobilePhotoIdx} src={allInstallPhotos[mobilePhotoIdx]} alt={photoAlt(allInstallPhotos[mobilePhotoIdx])} width="800" height="600" loading="lazy" style={{ width: "100%", height: 200, objectFit: "cover", borderRadius: 10, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
+            <img key={mobilePhotoIdx} src={photoAt(mobilePhotoIdx)} alt={photoAlt(photoAt(mobilePhotoIdx))} width="800" height="600" loading="lazy" style={{ width: "100%", height: 200, objectFit: "cover", borderRadius: 10, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
           </div>
           <div className="jeff-tag-cloud" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             {installTags.map((tag) => (
@@ -525,9 +505,9 @@ function WhatWeInstall() {
           </div>
         </div>
         <div ref={photoCol} className="jeff-wwi-photogrid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-          <img key={photoIndexes[0]} src={allInstallPhotos[photoIndexes[0]]} alt={photoAlt(allInstallPhotos[photoIndexes[0]])} width="800" height="600" loading="lazy" style={{ gridColumn: "1 / -1", width: "100%", height: 220, objectFit: "cover", borderRadius: 8, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
+          <img key={photoIndexes[0]} src={photoAt(photoIndexes[0])} alt={photoAlt(photoAt(photoIndexes[0]))} width="800" height="600" loading="lazy" style={{ gridColumn: "1 / -1", width: "100%", height: 220, objectFit: "cover", borderRadius: 8, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
           {[1, 2].map((slot) => (
-            <img key={`${slot}-${photoIndexes[slot]}`} src={allInstallPhotos[photoIndexes[slot]]} alt={photoAlt(allInstallPhotos[photoIndexes[slot]])} width="800" height="600" loading="lazy" style={{ width: "100%", height: 160, objectFit: "cover", borderRadius: 8, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
+            <img key={`${slot}-${photoIndexes[slot]}`} src={photoAt(photoIndexes[slot])} alt={photoAlt(photoAt(photoIndexes[slot]))} width="800" height="600" loading="lazy" style={{ width: "100%", height: 160, objectFit: "cover", borderRadius: 8, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
           ))}
         </div>
       </div>
@@ -561,7 +541,7 @@ function PhotoGallery() {
 
 // ─── About Page ───────────────────────────────────────────────────────────────
 function AboutPage() {
-  const whyItems = ["Professional, detail-oriented team","On-time, reliable service","Skilled with modern and smart appliances","Customer-first approach","Competitive, transparent pricing"]
+  const whyItems = about.whyItems
   const heroText = useReveal("reveal", 0)
   const bodyLeft = useReveal("reveal-left", 0)
   const bodyRight = useReveal("reveal-right", 150)
@@ -570,17 +550,18 @@ function AboutPage() {
     <div style={{ fontFamily: "'DM Sans', sans-serif" }}>
       <div style={{ background: "#0d1b2a", padding: "90px 5% 80px", textAlign: "center" }}>
         <div ref={heroText}>
-          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>Who We Are</div>
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(32px, 5vw, 56px)", color: "#ffffff", marginBottom: 20, marginTop: 0 }}>Local, Trusted, Experienced</h1>
-          <p style={{ fontSize: 18, color: "rgba(255,255,255,0.6)", maxWidth: 540, margin: "0 auto", lineHeight: 1.7 }}>A locally owned installation company with 5 years of experience serving homeowners, builders, and property managers across Western Canada.</p>
+          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>{about.hero.eyebrow}</div>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(32px, 5vw, 56px)", color: "#ffffff", marginBottom: 20, marginTop: 0 }}>{about.hero.heading}</h1>
+          <p style={{ fontSize: 18, color: "rgba(255,255,255,0.6)", maxWidth: 540, margin: "0 auto", lineHeight: 1.7 }}>{about.hero.intro}</p>
         </div>
       </div>
       <div style={{ background: "#ffffff", padding: "100px 5% 60px" }}>
         <div className="jeff-two-col" style={{ maxWidth: 1000, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }}>
           <div ref={bodyLeft}>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 34, color: "#0d1b2a", marginBottom: 20, marginTop: 0 }}>Built on Quality & Reliability</h2>
-            <p style={{ fontSize: 16, color: "#56677a", lineHeight: 1.8, marginBottom: 20, marginTop: 0 }}>At Jeff's Installation, we're an energetic, detail-oriented team that takes pride in every install we complete. From single fridges to full multi-unit kitchen buildouts, we show up on time and get it done right the first time.</p>
-            <p style={{ fontSize: 16, color: "#56677a", lineHeight: 1.8, marginBottom: 20, marginTop: 0 }}>We work with homeowners, builders, realtors, and property managers across Alberta and British Columbia — delivering seamless, efficient service every step of the way.</p>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 34, color: "#0d1b2a", marginBottom: 20, marginTop: 0 }}>{about.heading}</h2>
+            {about.paragraphs.map((text, i) => (
+              <p key={i} style={{ fontSize: 16, color: "#56677a", lineHeight: 1.8, marginBottom: 20, marginTop: 0 }}>{text}</p>
+            ))}
             <ul style={{ listStyle: "none", padding: 0, margin: "28px 0 0" }}>
               {whyItems.map((item) => (
                 <li key={item} style={{ fontSize: 15, color: "#1c2b3a", padding: "10px 0 10px 28px", borderBottom: "1px solid #ddd8d0", position: "relative" }}>
@@ -589,14 +570,14 @@ function AboutPage() {
               ))}
             </ul>
           </div>
-          <img ref={bodyRight} src="/images/General4.webp" alt={photoAlt("/images/General4.webp")} loading="lazy" style={{ width: "100%", height: 420, objectFit: "cover", borderRadius: 12, display: "block" }} />
+          <img ref={bodyRight} src={about.image} alt={photoAlt(about.image)} loading="lazy" style={{ width: "100%", height: 420, objectFit: "cover", borderRadius: 12, display: "block" }} />
         </div>
       </div>
       <div ref={locSection} style={{ background: "#f8f5f0", padding: "80px 5%", textAlign: "center" }}>
-        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>Where We Work</div>
-        <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 36, color: "#0d1b2a", marginTop: 12, marginBottom: 32 }}>Serving Alberta & BC</h2>
+        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>{about.locations.eyebrow}</div>
+        <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 36, color: "#0d1b2a", marginTop: 12, marginBottom: 32 }}>{about.locations.heading}</h2>
         <div style={{ display: "flex", justifyContent: "center", gap: 20, flexWrap: "wrap" }}>
-          {["Edmonton, AB","Calgary, AB","Kelowna, BC"].map((city) => (
+          {about.locations.cities.map((city) => (
             <div key={city} style={{ background: "#ffffff", border: "1px solid #ddd8d0", padding: "14px 30px", borderRadius: 40, fontSize: 16, fontWeight: 500, color: "#0d1b2a", display: "flex", alignItems: "center", gap: 8 }}>
               {city}
             </div>
@@ -658,9 +639,9 @@ function ContactPage() {
     <div style={{ fontFamily: "'DM Sans', sans-serif" }}>
       <div style={{ background: "#0d1b2a", padding: "90px 5% 70px", textAlign: "center" }}>
         <div ref={heroText}>
-          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>Get in Touch</div>
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(32px, 5vw, 52px)", color: "#ffffff", marginBottom: 16, marginTop: 0 }}>Let's Get You Booked</h1>
-          <p style={{ fontSize: 17, color: "rgba(255,255,255,0.6)", maxWidth: 480, margin: "0 auto", lineHeight: 1.7 }}>Fill out the form and we'll get back to you within the day. Same-day availability often possible.</p>
+          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>{contact.hero.eyebrow}</div>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(32px, 5vw, 52px)", color: "#ffffff", marginBottom: 16, marginTop: 0 }}>{contact.hero.heading}</h1>
+          <p style={{ fontSize: 17, color: "rgba(255,255,255,0.6)", maxWidth: 480, margin: "0 auto", lineHeight: 1.7 }}>{contact.hero.intro}</p>
         </div>
       </div>
       <div style={{ background: "#f8f5f0", padding: "100px 5% 60px" }}>
@@ -668,10 +649,10 @@ function ContactPage() {
           <div ref={infoCol}>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 26, color: "#0d1b2a", marginBottom: 24, marginTop: 0 }}>Contact Details</h2>
             {[
-              { label: "Email", value: "Jeff.InstallationsLTD@gmail.com", href: "mailto:Jeff.InstallationsLTD@gmail.com" },
-              { label: "Phone", value: "(780) 938-1176  |  (780) 938-8004", href: null },
-              { label: "Locations", value: "Edmonton · Calgary · Kelowna", href: null },
-              { label: "Availability", value: "Same-day · Response within the day", href: null },
+              { label: "Email", value: business.email, href: `mailto:${business.email}` },
+              { label: "Phone", value: [business.phone, business.phone2].filter(Boolean).join("  |  "), href: null },
+              { label: "Locations", value: business.locationsLine, href: null },
+              { label: "Availability", value: business.availability, href: null },
             ].map((d) => (
               <div key={d.label} style={{ marginBottom: 22 }}>
                 <strong style={{ display: "block", fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#56677a", marginBottom: 4 }}>{d.label}</strong>
@@ -688,7 +669,7 @@ function ContactPage() {
               <div style={{ textAlign: "center", padding: "40px 20px" }}>
                 <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}><GoldCheck size={52} /></div>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 22, marginBottom: 12, marginTop: 0 }}>Request Received!</h3>
-                <p style={{ color: "#56677a", lineHeight: 1.7, margin: 0 }}>Thanks! Jeff's team will be in touch with you within the day.</p>
+                <p style={{ color: "#56677a", lineHeight: 1.7, margin: 0 }}>{contact.thankYou}</p>
               </div>
             ) : (
               <>
@@ -704,10 +685,7 @@ function ContactPage() {
                   <label style={labelStyle}>Service Type</label>
                   <select name="service" value={form.service} onChange={handleChange} style={inputStyle}>
                     <option value="">Select a package...</option>
-                    <option>Standard Installation</option>
-                    <option>Multi-Family Installation</option>
-                    <option>Custom / Free Quote</option>
-                    <option>Panel Appliances</option>
+                    {contact.serviceOptions.map((o) => <option key={o}>{o}</option>)}
                   </select>
                 </div>
                 <div style={{ marginBottom: 20 }}>
@@ -733,20 +711,16 @@ function ContactPage() {
 
 // ─── Services Page ────────────────────────────────────────────────────────────
 function ServicesPage({ onNavigate }) {
-  const rows = [
-    { tag: "Homeowners", title: "Standard Installation", description: "Designed for single buyers, whether installing one appliance or multiple. We handle setup, testing, and verification — all in one visit.", image: "/images/General2.webp", items: ["Professional appliance installation","Testing and verification of every install","On-time, reliable service","No hidden fees"], reverse: false },
-    { tag: "Builders · Realtors · Property Managers", title: "Multi-Family Installation", description: "From 3-suite townhouses to 550+ unit towers, our team has successfully delivered countless kitchen installations across Western Canada.", image: "/images/General5.webp", items: ["Competitive bulk pricing","On-site measuring and scoping","No hidden fees — ever"], reverse: true },
-    { tag: "Specialty", title: "Built-In, Panel Appliance & Bundle Packages", description: "When Jeff's Installation installs the appliance and the panels together, you get that flawless seamless look — done right by professionals.", image: "/images/General.webp", items: ["Custom panel installs","Microwave trim kits","Corner cabinet dishwasher setup","Seamless flush-fit finishes","Built-in fridges"], reverse: false },
-  ]
+  const rows = servicesContent.rows.map((row, i) => ({ ...row, reverse: i % 2 === 1 }))
   return (
     <div style={{ fontFamily: "'DM Sans', sans-serif" }}>
       <div style={{ background: "#0d1b2a", padding: "90px 5% 70px", textAlign: "center" }}>
-        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>What We Offer</div>
-        <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(32px, 5vw, 56px)", color: "#ffffff", marginBottom: 20, marginTop: 0 }}>Professional Installation Services</h1>
-        <p style={{ fontSize: 17, color: "rgba(255,255,255,0.6)", maxWidth: 580, margin: "0 auto", lineHeight: 1.75 }}>At Jeff's Installation LTD, we provide seamless appliance installation for homeowners, builders, realtors, and property managers across Alberta and BC.</p>
+        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>{servicesContent.hero.eyebrow}</div>
+        <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(32px, 5vw, 56px)", color: "#ffffff", marginBottom: 20, marginTop: 0 }}>{servicesContent.hero.heading}</h1>
+        <p style={{ fontSize: 17, color: "rgba(255,255,255,0.6)", maxWidth: 580, margin: "0 auto", lineHeight: 1.75 }}>{servicesContent.hero.intro}</p>
       </div>
       <div style={{ background: "#1a2f45", padding: "24px 5%", textAlign: "center" }}>
-        <p style={{ fontSize: 16, margin: 0, color: "rgba(255,255,255,0.9)" }}><strong style={{ color: "#c9973a" }}>1-Year Installation Warranty</strong> on all services &nbsp;·&nbsp; Edmonton · Calgary · Kelowna &nbsp;·&nbsp; Same-day availability</p>
+        <p style={{ fontSize: 16, margin: 0, color: "rgba(255,255,255,0.9)" }}><strong style={{ color: "#c9973a" }}>{servicesContent.bannerHighlight}</strong> {servicesContent.bannerText}</p>
       </div>
       <div style={{ background: "#ffffff", padding: "100px 5%" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
@@ -795,7 +769,7 @@ function ServicesPage({ onNavigate }) {
       </div>
       {/* Book Now CTA */}
       <div style={{ textAlign: "center", padding: "60px 5% 80px", background: "#ffffff" }}>
-        <p style={{ fontSize: 16, color: "#56677a", marginBottom: 24, marginTop: 0 }}>Ready to get started? Book your installation online in minutes.</p>
+        <p style={{ fontSize: 16, color: "#56677a", marginBottom: 24, marginTop: 0 }}>{servicesContent.ctaText}</p>
         <Link
           to="book" onNavigate={onNavigate}
           style={{
@@ -837,7 +811,7 @@ function Footer({ onNavigate }) {
             style={{ width: 46, height: 46, marginBottom: 16, display: "block" }}
           />
           <p style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", lineHeight: 1.75, maxWidth: 280, margin: 0 }}>
-            Professional appliance installation for homes and multi-unit properties across Western Canada.
+            {business.footerTagline}
           </p>
         </div>
 
@@ -857,13 +831,13 @@ function Footer({ onNavigate }) {
         {/* Contact */}
         <div>
           <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#c9973a", marginBottom: 18, marginTop: 0 }}>Contact</p>
-          <a href="mailto:Jeff.InstallationsLTD@gmail.com" style={{
+          <a href={`mailto:${business.email}`} style={{
             display: "block", fontSize: 14, color: "rgba(255,255,255,0.5)",
             textDecoration: "none", marginBottom: 10,
             wordBreak: "break-all",
-          }}>Jeff.InstallationsLTD@gmail.com</a>
-          <a href="tel:7809381176" style={{ display: "block", fontSize: 14, color: "rgba(255,255,255,0.5)", textDecoration: "none", marginBottom: 10 }}>(780) 938-1176</a>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", margin: 0 }}>Edmonton · Calgary · Kelowna</p>
+          }}>{business.email}</a>
+          <a href={telHref(business.phone)} style={{ display: "block", fontSize: 14, color: "rgba(255,255,255,0.5)", textDecoration: "none", marginBottom: 10 }}>{business.phone}</a>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", margin: 0 }}>{business.locationsLine}</p>
         </div>
       </div>
 
@@ -876,8 +850,8 @@ function Footer({ onNavigate }) {
           fontSize: 13, color: "rgba(255,255,255,0.6)",
         }}
       >
-        <span>© 2025 Jeff's Installation LTD. All rights reserved.</span>
-        <span>Serving Alberta & BC</span>
+        <span>© {new Date().getFullYear()} {business.name}. All rights reserved.</span>
+        <span>{business.footerRegion}</span>
       </div>
     </footer>
   )
@@ -977,10 +951,10 @@ function BookPage({ onNavigate }) {
   }
   const isSelected = (catTitle, item) => !!selectedItems.find(i => i.key === `${catTitle}__${item.label}`)
   const total = selectedItems.reduce((sum, i) => sum + i.price, 0)
-  const haulSelected = isSelected(ADDITIONAL_TITLE, HAUL_AWAY)
+  const haulSelected = HAUL_AWAY ? isSelected(ADDITIONAL_TITLE, HAUL_AWAY) : false
   const haulAnswer = haulSelected ? "yes" : haulawy === "no" ? "no" : null
   const setHaulAnswer = (v) => {
-    if ((v === "yes") !== haulSelected) toggleItem(ADDITIONAL_TITLE, HAUL_AWAY)
+    if (HAUL_AWAY && (v === "yes") !== haulSelected) toggleItem(ADDITIONAL_TITLE, HAUL_AWAY)
     setHaulawy(v)
   }
 
@@ -1048,19 +1022,19 @@ function BookPage({ onNavigate }) {
 
       {/* Hero */}
       <div style={{ background: "#0d1b2a", padding: "80px 5% 60px", textAlign: "center" }}>
-        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>Book an Installation</div>
-        <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 5vw, 50px)", color: "#ffffff", marginBottom: 16, marginTop: 0 }}>Appliance Installation Price List</h1>
+        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>{PRICE_PAGE.eyebrow}</div>
+        <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 5vw, 50px)", color: "#ffffff", marginBottom: 16, marginTop: 0 }}>{PRICE_PAGE.heading}</h1>
         <p style={{ fontSize: 16, color: "rgba(255,255,255,0.6)", maxWidth: 520, margin: "0 auto 32px", lineHeight: 1.75 }}>
-          Select your services below and submit a booking request — we'll confirm pricing and scheduling with you directly.
+          {PRICE_PAGE.intro}
         </p>
         <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginBottom: 32 }}>
-          {["Fully Insured","1-Year Warranty","Trusted by Builders","Same-Day Available"].map((label) => (
+          {PRICE_PAGE.badges.map((label) => (
             <div key={label} style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 40, padding: "7px 16px", fontSize: 13, color: "rgba(255,255,255,0.85)", fontWeight: 500 }}>{label}</div>
           ))}
         </div>
         <div style={{ maxWidth: 580, margin: "0 auto", background: "rgba(201,151,58,0.12)", border: "1px solid rgba(201,151,58,0.35)", borderRadius: 12, padding: "18px 22px", textAlign: "left" }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: "#e4b86a", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 6 }}>Water Leak Protection</div>
-          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", lineHeight: 1.65, margin: 0 }}>A water leak detector is included with all waterline installations, backed by our 1-year workmanship warranty.</p>
+          <div style={{ fontSize: 11, fontWeight: 700, color: "#e4b86a", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 6 }}>{PRICE_PAGE.leakTitle}</div>
+          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.75)", lineHeight: 1.65, margin: 0 }}>{PRICE_PAGE.leakText}</p>
         </div>
       </div>
 
@@ -1068,7 +1042,7 @@ function BookPage({ onNavigate }) {
       <div style={{ background: "#1a2f45", padding: "14px 5%", textAlign: "center" }}>
         <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", margin: "0 auto", maxWidth: 820, lineHeight: 1.6 }}>
           <strong style={{ color: "rgba(255,255,255,0.85)" }}>Standard Pricing Disclaimer:</strong>{" "}
-          Prices shown reflect standard installations only, where existing hookups are in place and no venting, plumbing, electrical, or cabinet modifications are required.
+          {PRICE_PAGE.disclaimer}
         </p>
       </div>
 
@@ -1221,7 +1195,7 @@ function BookPage({ onNavigate }) {
               <div style={{ marginBottom: 16 }}>
                 <label style={labelStyle}>Haul-away needed?</label>
                 <div style={{ display: "flex", gap: 10 }}>
-                  <ToggleBtn value="yes" current={haulAnswer} onClick={setHaulAnswer}>Yes (+$30)</ToggleBtn>
+                  <ToggleBtn value="yes" current={haulAnswer} onClick={setHaulAnswer}>{HAUL_AWAY ? `Yes (+$${HAUL_AWAY.price})` : "Yes"}</ToggleBtn>
                   <ToggleBtn value="no" current={haulAnswer} onClick={setHaulAnswer}>No</ToggleBtn>
                 </div>
               </div>
@@ -1350,8 +1324,8 @@ function ReviewsSection() {
   return (
     <div style={{ background: "#f8f5f0", padding: "100px 5%", fontFamily: "'DM Sans', sans-serif" }}>
       <div ref={headerRef} style={{ textAlign: "center", marginBottom: 52 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>Customer Reviews</div>
-        <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 42px)", color: "#0d1b2a", margin: 0 }}>What Our Customers Say</h2>
+        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>{home.reviews.eyebrow}</div>
+        <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 42px)", color: "#0d1b2a", margin: 0 }}>{home.reviews.heading}</h2>
       </div>
       <div ref={widgetRef} style={{ maxWidth: 1100, margin: "0 auto", minHeight: 320 }}>
         <div

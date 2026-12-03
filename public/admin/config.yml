@@ -1,0 +1,256 @@
+# Website editor (Decap CMS) for jeffsinstallation.ca
+# Editors log in with email/password or Google/Microsoft through DecapBridge
+# (invite them at decapbridge.com → Manage collaborators — no GitHub account needed).
+# Each "Publish" saves a commit to the main branch, and Netlify rebuilds the live site in about a minute.
+
+backend:
+  name: git-gateway
+  repo: temtesfay/jeffs-installation
+  branch: main
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/09ea4cdf-4e84-4fc7-a01a-2ab856c03dda/pkce
+  auth_token_endpoint: /sites/09ea4cdf-4e84-4fc7-a01a-2ab856c03dda/token
+  gateway_url: https://gateway.decapbridge.com
+  # Shows who made each change in the GitHub history
+  commit_messages:
+    create: Create {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    update: Update {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    delete: Delete {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    uploadMedia: Upload “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    deleteMedia: Delete “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge
+    openAuthoring: Message {{message}} - {{author-name}} <{{author-login}}> via DecapBridge
+
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
+
+# Lets you test the editor on your own computer with `npx decap-server` (ignored on the live site).
+local_backend: true
+
+site_url: https://jeffsinstallation.ca
+display_url: https://jeffsinstallation.ca
+logo_url: /apple-touch-icon.png
+
+# Uploaded photos go here and are shrunk automatically when the site builds.
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: content
+    label: Website Content
+    editor:
+      preview: false
+    files:
+      # ───────────────────────────── Prices & Booking ─────────────────────────────
+      - name: prices
+        label: Prices & Booking Page
+        file: src/content/prices.json
+        fields:
+          - label: Page Text
+            name: page
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small Heading, name: eyebrow, widget: string }
+              - { label: Main Heading, name: heading, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Badges, name: badges, widget: list, field: { label: Badge, name: badge, widget: string } }
+              - { label: Leak Protection Title, name: leakTitle, widget: string }
+              - { label: Leak Protection Text, name: leakText, widget: text }
+              - { label: Pricing Disclaimer, name: disclaimer, widget: text }
+          - label: Price List
+            name: categories
+            label_singular: Price Section
+            widget: list
+            summary: "{{fields.title}}"
+            collapsed: true
+            fields:
+              - { label: "ID (short code — don't change)", name: id, widget: string, hint: "Lowercase, no spaces, e.g. dishwasher. Used behind the scenes — leave existing ones as they are." }
+              - { label: Section Title, name: title, widget: string }
+              - label: Photos
+                name: images
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Photo, name: src, widget: image }
+                  - { label: Photo Label, name: label, widget: string, required: false }
+              - { label: Show "Leak Detector Included" badge, name: waterline, widget: boolean, required: false, default: false }
+              - label: Prices
+                name: items
+                widget: list
+                summary: "{{fields.label}} — ${{fields.price}}"
+                fields:
+                  - { label: Service, name: label, widget: string }
+                  - { label: Price ($), name: price, widget: number, value_type: int, min: 0 }
+              - { label: What's Included, name: includes, widget: list, field: { label: Item, name: item, widget: string } }
+              - { label: Note, name: note, widget: text, required: false }
+          - { label: Additional Services Heading, name: additionalServicesTitle, widget: string }
+          - label: Additional Services
+            name: additionalServices
+            widget: list
+            summary: "{{fields.label}} — ${{fields.price}}"
+            hint: "Keep the word 'haul' in the haul-away service name — the booking form's haul-away question is linked to it."
+            fields:
+              - { label: Service, name: label, widget: string }
+              - { label: Price ($), name: price, widget: number, value_type: int, min: 0 }
+          - { label: Trip Charge ($), name: tripCharge, widget: number, value_type: int, min: 0 }
+          - { label: Trip Charge Areas, name: tripChargeAreas, widget: list, field: { label: Area, name: area, widget: string } }
+
+      # ───────────────────────────── Home Page ─────────────────────────────
+      - name: home
+        label: Home Page
+        file: src/content/home.json
+        fields:
+          - label: Top Banner (Hero)
+            name: hero
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small Badge, name: badge, widget: string }
+              - { label: Heading Line 1 (white), name: titleLine1, widget: string }
+              - { label: Heading Line 2 (gold), name: titleLine2, widget: string }
+              - { label: Subtitle, name: subtitle, widget: text }
+              - label: Stats
+                name: stats
+                widget: list
+                summary: "{{fields.number}} {{fields.label}}"
+                fields:
+                  - { label: Number, name: number, widget: string }
+                  - { label: Label, name: label, widget: string }
+          - label: Packages Section
+            name: packages
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small Heading, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - label: Package Cards
+                name: cards
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Tag, name: tag, widget: string }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: description, widget: text }
+                  - { label: Photo, name: image, widget: image }
+                  - { label: Checklist, name: items, widget: list, field: { label: Item, name: item, widget: string } }
+                  - { label: Footer Note, name: footer, widget: text, required: false }
+          - label: How It Works Section
+            name: howItWorks
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small Heading, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Photo, name: image, widget: image }
+              - label: Steps
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: content, widget: text }
+          - label: What We Install Section
+            name: whatWeInstall
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small Heading, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Appliance Tags, name: tags, widget: list, field: { label: Tag, name: tag, widget: string } }
+              - { label: Rotating Photos, name: photos, widget: list, field: { label: Photo, name: photo, widget: image } }
+          - label: Reviews Section
+            name: reviews
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small Heading, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+
+      # ───────────────────────────── Services Page ─────────────────────────────
+      - name: services
+        label: Services Page
+        file: src/content/services.json
+        fields:
+          - label: Top Banner
+            name: hero
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small Heading, name: eyebrow, widget: string }
+              - { label: Main Heading, name: heading, widget: string }
+              - { label: Intro, name: intro, widget: text }
+          - { label: Info Bar Highlight (gold), name: bannerHighlight, widget: string }
+          - { label: Info Bar Text, name: bannerText, widget: string }
+          - label: Service Sections
+            name: rows
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Tag, name: tag, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Photo, name: image, widget: image }
+              - { label: Checklist, name: items, widget: list, field: { label: Item, name: item, widget: string } }
+          - { label: Bottom Call-to-Action Text, name: ctaText, widget: string }
+
+      # ───────────────────────────── About Page ─────────────────────────────
+      - name: about
+        label: About Page
+        file: src/content/about.json
+        fields:
+          - label: Top Banner
+            name: hero
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small Heading, name: eyebrow, widget: string }
+              - { label: Main Heading, name: heading, widget: string }
+              - { label: Intro, name: intro, widget: text }
+          - { label: Section Heading, name: heading, widget: string }
+          - { label: Paragraphs, name: paragraphs, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+          - { label: Why Choose Us List, name: whyItems, widget: list, field: { label: Item, name: item, widget: string } }
+          - { label: Photo, name: image, widget: image }
+          - label: Where We Work
+            name: locations
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small Heading, name: eyebrow, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Cities, name: cities, widget: list, field: { label: City, name: city, widget: string } }
+
+      # ───────────────────────────── Contact Page ─────────────────────────────
+      - name: contact
+        label: Contact Page
+        file: src/content/contact.json
+        fields:
+          - label: Top Banner
+            name: hero
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Small Heading, name: eyebrow, widget: string }
+              - { label: Main Heading, name: heading, widget: string }
+              - { label: Intro, name: intro, widget: text }
+          - { label: Service Type Options (form dropdown), name: serviceOptions, widget: list, field: { label: Option, name: option, widget: string } }
+          - { label: Thank-You Message, name: thankYou, widget: text }
+
+      # ───────────────────────────── Business Details ─────────────────────────────
+      - name: business
+        label: Business Details (phone, email, footer)
+        file: src/content/business.json
+        fields:
+          - { label: Business Name, name: name, widget: string, hint: "Keep this identical to your Google Business Profile." }
+          - { label: Email, name: email, widget: string }
+          - { label: Main Phone, name: phone, widget: string, hint: "Format: (780) 938-1176 — keep identical to your Google Business Profile." }
+          - { label: Second Phone, name: phone2, widget: string, required: false }
+          - { label: Service Areas Line, name: locationsLine, widget: string, hint: "Cities separated by · e.g. Edmonton · Calgary · Kelowna" }
+          - { label: Availability, name: availability, widget: string }
+          - { label: Footer Tagline, name: footerTagline, widget: text }
+          - { label: Footer Region Text, name: footerRegion, widget: string }

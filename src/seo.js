@@ -1,20 +1,25 @@
 // SEO data — page routes, titles/descriptions, FAQs and JSON-LD.
 // Used by the app (document.title on navigation) and by scripts/prerender.mjs,
 // which writes these tags into each page's static HTML at build time.
+// Prices and business details come from the admin-editable files in src/content/,
+// so everything here stays in sync when someone edits the site in /admin.
 
-import { PRICE_CATEGORIES, ADDITIONAL_SERVICES, TRIP_CHARGE, TRIP_CHARGE_AREAS } from "./prices.js"
+import { PRICE_CATEGORIES, ADDITIONAL_SERVICES, HAUL_AWAY, TRIP_CHARGE, TRIP_CHARGE_AREAS } from "./prices.js"
+import business from "./content/business.json"
+
+const toE164 = (display) => "+1-" + display.replace(/\D/g, "").slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3")
 
 export const SITE = {
   url: "https://jeffsinstallation.ca",
-  name: "Jeff's Installation LTD",
+  name: business.name,
   shortName: "Jeff's Installation",
-  phone: "+1-780-938-1176",
-  phoneDisplay: "(780) 938-1176",
-  phones: ["+1-780-938-1176", "+1-780-938-8004"],
-  email: "Jeff.InstallationsLTD@gmail.com",
+  phone: toE164(business.phone),
+  phoneDisplay: business.phone,
+  phones: [business.phone, business.phone2].filter(Boolean).map(toE164),
+  email: business.email,
   logo: "https://jeffsinstallation.ca/apple-touch-icon.png",
   ogImage: "https://jeffsinstallation.ca/og-image.jpg",
-  areas: ["Edmonton", "Calgary", "Kelowna"],
+  areas: business.locationsLine.split(/\s*[·,|]\s*/).filter(Boolean),
 }
 
 export const ROUTES = {
@@ -30,69 +35,85 @@ export function pageFromPath(path = "/") {
   return Object.keys(ROUTES).find((k) => ROUTES[k] === clean) || "notfound"
 }
 
+// Lowest price in a price-list section (by its fixed id), or null if the section is gone.
+const fromPrice = (id) => {
+  const items = PRICE_CATEGORIES.find((c) => c.id === id)?.items || []
+  return items.length ? Math.min(...items.map((i) => i.price)) : null
+}
+const lowest = Math.min(...PRICE_CATEGORIES.flatMap((c) => c.items.map((i) => i.price)))
+const list = (arr) => (arr.length > 1 ? arr.slice(0, -1).join(", ") + " and " + arr.at(-1) : arr.join(""))
+const PHONE = SITE.phoneDisplay
+
+const bookDescription = (() => {
+  const parts = [["dishwasher", "dishwasher"], ["laundry", "washer & dryer"], ["microwave", "microwave"]]
+    .filter(([id]) => fromPrice(id) !== null)
+    .map(([id, name]) => `${name} from $${fromPrice(id)}`)
+  return `Appliance installation prices in Edmonton: ${parts.join(", ")} and more. Book online or call ${PHONE}.`
+})()
+
 // Titles: 50–60 chars. Descriptions: 120–160 chars with a CTA + phone number.
 export const PAGE_META = {
   home: {
     title: "Appliance Installation Edmonton | Jeff's Installation",
-    description: "Professional appliance installation in Edmonton: dishwashers, fridges, stoves, hood fans and laundry. Fully insured, 1-year warranty. Call (780) 938-1176.",
+    description: `Professional appliance installation in Edmonton: dishwashers, fridges, stoves, hood fans and laundry. Fully insured, 1-year warranty. Call ${PHONE}.`,
   },
   services: {
     title: "Installation Services in Edmonton | Jeff's Installation",
     breadcrumb: "Services",
-    description: "Standard, multi-family and custom appliance installation in Edmonton for homeowners, builders and property managers. Free quotes. Call (780) 938-1176.",
+    description: `Standard, multi-family and custom appliance installation in Edmonton for homeowners, builders and property managers. Free quotes. Call ${PHONE}.`,
   },
   about: {
     title: "About Jeff's Installation | Edmonton Appliance Installers",
     breadcrumb: "About",
-    description: "Jeff's Installation LTD is a local, fully insured Edmonton appliance installer serving homeowners, builders and realtors since 2019. Call (780) 938-1176.",
+    description: `Jeff's Installation LTD is a local, fully insured Edmonton appliance installer serving homeowners, builders and realtors since 2019. Call ${PHONE}.`,
   },
   contact: {
     title: "Contact Jeff's Installation | Edmonton Appliance Installer",
     breadcrumb: "Contact",
-    description: "Contact Jeff's Installation to book an appliance install in Edmonton. Call (780) 938-1176 or send a request online. Same-day service often available.",
+    description: `Contact Jeff's Installation to book an appliance install in Edmonton. Call ${PHONE} or send a request online. Same-day service often available.`,
   },
   book: {
     title: "Appliance Installation Prices Edmonton | Jeff's Installation",
     breadcrumb: "Prices & Booking",
-    description: "Appliance installation prices in Edmonton: dishwasher $172, washer & dryer $173, OTR microwave $124 and more. Book online or call (780) 938-1176.",
+    description: bookDescription,
   },
   notfound: {
     title: "Page Not Found | Jeff's Installation",
-    description: "The page you were looking for could not be found. Browse appliance installation services in Edmonton or call Jeff's Installation at (780) 938-1176.",
+    description: `The page you were looking for could not be found. Browse appliance installation services in Edmonton or call Jeff's Installation at ${PHONE}.`,
     noindex: true,
   },
 }
 
-const priceOf = (label) => {
-  for (const c of PRICE_CATEGORIES) for (const i of c.items) if (i.label === label) return i.price
-  throw new Error(`Unknown price: ${label}`)
-}
-
 // Visible on the home page and mirrored in FAQPage JSON-LD (the two must match).
+// Answers are built from the live price list, so editing prices in /admin updates them too.
+const costParts = [["dishwasher", "dishwasher installation"], ["laundry", "washer and dryer installation"], ["microwave", "microwave installation"]]
+  .filter(([id]) => fromPrice(id) !== null)
+  .map(([id, name]) => `${name} from $${fromPrice(id)}`)
+
 export const FAQS = [
   {
     q: "How much does appliance installation cost in Edmonton?",
-    a: `Standard installs start at $${priceOf("Electric Stove Installation")} for an electric stove or a fridge without a water line. Dishwasher installation is $${priceOf("Dishwasher Installation")}, washer and dryer installation is $${priceOf("Washer & Dryer Installation")}, and OTR microwave installation is $${priceOf("OTR Microwave Installation")}. The full price list is on our booking page.`,
+    a: `Standard installs start at $${lowest}${costParts.length ? `, with ${list(costParts)}` : ""}. The full price list is on our booking page.`,
   },
-  {
+  ...(fromPrice("dishwasher") !== null ? [{
     q: "How much does dishwasher installation cost in Edmonton?",
-    a: `Standard dishwasher installation in Edmonton is $${priceOf("Dishwasher Installation")}. Corner cabinet setups and water or drain line extensions cost extra.`,
-  },
+    a: `Standard dishwasher installation in Edmonton starts at $${fromPrice("dishwasher")}. Corner cabinet setups and water or drain line extensions cost extra.`,
+  }] : []),
   {
     q: "What areas do you serve?",
-    a: `We're based in Edmonton and serve Edmonton, Calgary, Kelowna and surrounding areas. A $${TRIP_CHARGE} trip charge applies in ${TRIP_CHARGE_AREAS.slice(0, -1).join(", ")} and ${TRIP_CHARGE_AREAS.at(-1)}.`,
+    a: `We're based in Edmonton and serve ${SITE.areas.join(", ")} and surrounding areas.${TRIP_CHARGE_AREAS.length ? ` A $${TRIP_CHARGE} trip charge applies in ${list(TRIP_CHARGE_AREAS)}.` : ""}`,
   },
-  {
+  ...(HAUL_AWAY ? [{
     q: "Do you haul away old appliances?",
-    a: `Yes. Haul-away of your old appliance is $${ADDITIONAL_SERVICES.find((s) => s.label.startsWith("Haul Away")).price}. Just select it when you book.`,
-  },
+    a: `Yes. Haul-away of your old appliance is $${HAUL_AWAY.price}. Just select it when you book.`,
+  }] : []),
   {
     q: "What is not included in standard installation pricing?",
     a: "Standard prices assume existing hookups are in place. Venting, plumbing, electrical, gas line and cabinet modifications are quoted separately.",
   },
   {
     q: "Do you offer same-day appliance installation in Edmonton?",
-    a: `Same-day installation is often available. Call us at ${SITE.phoneDisplay} to confirm.`,
+    a: `Same-day installation is often available. Call us at ${PHONE} to confirm.`,
   },
   {
     q: "Is there a warranty on appliance installation?",

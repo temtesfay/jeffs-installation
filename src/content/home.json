@@ -1,0 +1,121 @@
+{
+  "hero": {
+    "badge": "Serving Edmonton · Calgary · Kelowna",
+    "titleLine1": "Appliance Installation",
+    "titleLine2": "Done Right.",
+    "subtitle": "Trusted appliance installation services based in Edmonton, proudly serving customers across Alberta and BC with quality workmanship and dependable service.",
+    "stats": [
+      {
+        "number": "5+",
+        "label": "Years Experience"
+      },
+      {
+        "number": "1yr",
+        "label": "Install Warranty"
+      },
+      {
+        "number": "3",
+        "label": "Cities Served"
+      },
+      {
+        "number": "0",
+        "label": "Hidden Fees"
+      }
+    ]
+  },
+  "packages": {
+    "eyebrow": "Our Services",
+    "heading": "Tailored Installation Packages",
+    "intro": "Whether you're a homeowner, realtor, or property manager, we have a package that fits.",
+    "cards": [
+      {
+        "tag": "Homeowners",
+        "title": "Standard Installation",
+        "description": "Designed for single buyers — whether installing one appliance or an entire home setup.",
+        "image": "/images/General2.webp",
+        "items": [
+          "Professional appliance installation",
+          "Testing and verification included",
+          "On-time, reliable service"
+        ],
+        "footer": ""
+      },
+      {
+        "tag": "Builders & Realtors",
+        "title": "Multi-Family Installation",
+        "description": "Targeted for developers, realtors, and property managers needing bulk installation services.",
+        "image": "/images/General5.webp",
+        "items": [
+          "Competitive bulk pricing",
+          "On-site measuring",
+          "No hidden fees"
+        ],
+        "footer": ""
+      },
+      {
+        "tag": "Custom",
+        "title": "Custom Services",
+        "description": "Contact us for a free quote on specialty or non-standard installations. Whether your project involves built-in appliances, waterline or drain extensions, venting modifications, custom panels, or unique installation requirements, we can review the details and provide a solution tailored to your setup.",
+        "image": "/images/General.webp",
+        "items": [
+          "Custom quotes for specialty installations",
+          "Standard and built-in appliance solutions",
+          "Guidance on additional requirements and modifications",
+          "Competitive pricing with professional workmanship"
+        ],
+        "footer": "Send us your model numbers or a few photos, and we'll help get you sorted."
+      }
+    ]
+  },
+  "howItWorks": {
+    "eyebrow": "Process",
+    "heading": "How It Works",
+    "image": "/images/General.webp",
+    "items": [
+      {
+        "title": "How Booking Works",
+        "content": "Select your services on our pricing page and submit a booking request. No payment is collected upfront — we'll review your request and follow up within the day to confirm pricing, scheduling, and any project details."
+      },
+      {
+        "title": "Lead Times & Scheduling",
+        "content": "We typically book installs within 1–3 business days of your request. Same-day availability is often possible. Once we confirm your appliance details and location, we'll lock in a time that works for you."
+      },
+      {
+        "title": "Customization",
+        "content": "Every home is different. If your project involves non-standard cabinet sizes, unusual configurations, or built-in appliances, just let us know. We'll assess the requirements and provide a tailored solution before any work begins."
+      },
+      {
+        "title": "Additional Charges & Labour",
+        "content": "Standard pricing applies when existing hookups are in place and no modifications are needed. Additional charges may apply for waterline extensions, venting, electrical work, or cabinet modifications. We'll always be transparent about costs upfront."
+      }
+    ]
+  },
+  "whatWeInstall": {
+    "eyebrow": "Appliances & More",
+    "heading": "What We Install",
+    "text": "From kitchen to laundry appliances, our team handles all the hard stuff with precision and care.",
+    "tags": [
+      "Dishwashers",
+      "Over-range Microwaves",
+      "Wall Ovens",
+      "Gas & Electric Ranges",
+      "Cooktops",
+      "Hood Fans",
+      "Refrigerators",
+      "Washers & Dryers",
+      "Panel Appliances"
+    ],
+    "photos": [
+      "/images/General.webp",
+      "/images/General2.webp",
+      "/images/General3.webp",
+      "/images/Dishwasher.webp",
+      "/images/Washer-and-Dryer-Stacked.webp",
+      "/images/General4.webp"
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Customer Reviews",
+    "heading": "What Our Customers Say"
+  }
+}
