@@ -52,4 +52,5 @@
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    # 30 days: long enough for repeat visits, short enough that replaced photos update.
+    Cache-Control = "public, max-age=2592000"

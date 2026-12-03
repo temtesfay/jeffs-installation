@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import { PRICE_CATEGORIES, ADDITIONAL_TITLE, HAUL_AWAY, ADDITIONAL_SERVICES, TRIP_CHARGE, TRIP_CHARGE_AREAS } from "./prices.js"
 import { ROUTES, PAGE_META, FAQS, pageFromPath } from "./seo.js"
 
-const LOGO_SRC = "https://images.squarespace-cdn.com/content/v1/6799665bac32f337ec645c92/1765612357840-OST6GM1BR7M33IYC0XUC/public.png?format=300w"
+const LOGO_SRC = "https://images.squarespace-cdn.com/content/v1/6799665bac32f337ec645c92/1765612357840-OST6GM1BR7M33IYC0XUC/public.png?format=100w"
 
 // Real <a href> links so search engines can crawl every page; plain clicks stay in-app.
 function Link({ to, onNavigate, style, children, ...rest }) {
@@ -203,8 +203,10 @@ function NavBar({ onNavigate }) {
           <img
             src={LOGO_SRC}
             alt="Jeff's Installation"
+            width="42"
             height="42"
-            style={{ height: 42, display: "block" }}
+            fetchpriority="high"
+            style={{ width: 42, height: 42, display: "block" }}
           />
         </Link>
 
@@ -353,9 +355,9 @@ function ServicesCards({ onNavigate }) {
   return (
     <div style={{ background: "#f8f5f0", padding: "100px 5%", fontFamily: "'DM Sans', sans-serif" }}>
       <div ref={header} style={{ textAlign: "center", marginBottom: 64 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>Our Services</div>
+        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>Our Services</div>
         <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 44px)", color: "#0d1b2a", lineHeight: 1.2, margin: 0 }}>Tailored Installation Packages</h2>
-        <p style={{ fontSize: 17, color: "#6b7c8d", maxWidth: 520, margin: "16px auto 0", lineHeight: 1.7 }}>Whether you're a homeowner, realtor, or property manager, we have a package that fits.</p>
+        <p style={{ fontSize: 17, color: "#56677a", maxWidth: 520, margin: "16px auto 0", lineHeight: 1.7 }}>Whether you're a homeowner, realtor, or property manager, we have a package that fits.</p>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 28, maxWidth: 1100, margin: "0 auto" }}>
         {servicesData.map((s, idx) => {
@@ -364,9 +366,9 @@ function ServicesCards({ onNavigate }) {
             <div ref={cardRef} key={s.title} style={{ background: "#ffffff", borderRadius: 12, overflow: "hidden", border: "1px solid #ddd8d0", display: "flex", flexDirection: "column" }}>
               <img src={s.image} alt={`${s.title} - Jeff's Installation Edmonton`} loading="lazy" style={{ width: "100%", height: 220, objectFit: "cover", display: "block" }} />
               <div style={{ padding: 28, flex: 1, display: "flex", flexDirection: "column" }}>
-                <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#c9973a", marginBottom: 10 }}>{s.tag}</div>
+                <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8a6420", marginBottom: 10 }}>{s.tag}</div>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 22, color: "#0d1b2a", marginBottom: 12, marginTop: 0 }}>{s.title}</h3>
-                <p style={{ fontSize: 15, color: "#6b7c8d", lineHeight: 1.7, marginBottom: 20, marginTop: 0 }}>{s.description}</p>
+                <p style={{ fontSize: 15, color: "#56677a", lineHeight: 1.7, marginBottom: 20, marginTop: 0 }}>{s.description}</p>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                   {s.items.map((item) => (
                     <li key={item} style={{ fontSize: 14, color: "#1c2b3a", padding: "5px 0 5px 22px", position: "relative" }}>
@@ -376,7 +378,7 @@ function ServicesCards({ onNavigate }) {
                   ))}
                 </ul>
                 {s.footer && (
-                  <p style={{ fontSize: 13, color: "#6b7c8d", lineHeight: 1.65, margin: "18px 0 0", fontStyle: "italic", borderTop: "1px solid #f0ece6", paddingTop: 14 }}>{s.footer}</p>
+                  <p style={{ fontSize: 13, color: "#56677a", lineHeight: 1.65, margin: "18px 0 0", fontStyle: "italic", borderTop: "1px solid #f0ece6", paddingTop: 14 }}>{s.footer}</p>
                 )}
               </div>
             </div>
@@ -439,7 +441,7 @@ function HowItWorks({ onNavigate }) {
 
         {/* Right — accordion */}
         <div ref={textCol} className="jeff-hiw-text">
-          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>Process</div>
+          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>Process</div>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px, 4vw, 42px)", color: "#0d1b2a", marginBottom: 36, marginTop: 0 }}>How It Works</h2>
 
           {howItWorksItems.map((item, i) => (
@@ -449,11 +451,11 @@ function HowItWorks({ onNavigate }) {
                 style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 0", background: "none", border: "none", cursor: "pointer", fontFamily: "'DM Sans', sans-serif" }}
               >
                 <span style={{ fontSize: 15, fontWeight: 600, color: "#0d1b2a", textAlign: "left" }}>{item.title}</span>
-                <span style={{ fontSize: 22, color: "#c9973a", fontWeight: 300, lineHeight: 1, flexShrink: 0, marginLeft: 16, transform: openIndex === i ? "rotate(45deg)" : "rotate(0deg)", transition: "transform 0.2s", display: "inline-block" }}>+</span>
+                <span style={{ fontSize: 22, color: "#8a6420", fontWeight: 300, lineHeight: 1, flexShrink: 0, marginLeft: 16, transform: openIndex === i ? "rotate(45deg)" : "rotate(0deg)", transition: "transform 0.2s", display: "inline-block" }}>+</span>
               </button>
               {openIndex === i && (
                 <div style={{ paddingBottom: 20 }}>
-                  <p style={{ fontSize: 14, color: "#6b7c8d", lineHeight: 1.75, margin: 0 }}>{item.content}</p>
+                  <p style={{ fontSize: 14, color: "#56677a", lineHeight: 1.75, margin: 0 }}>{item.content}</p>
                 </div>
               )}
             </div>
@@ -510,9 +512,9 @@ function WhatWeInstall() {
     <div style={{ background: "#ffffff", padding: "80px 5% 60px", fontFamily: "'DM Sans', sans-serif" }}>
       <div className="jeff-wwi-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center" }}>
         <div ref={textCol}>
-          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>Appliances & More</div>
+          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>Appliances & More</div>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px, 4vw, 32px)", color: "#0d1b2a", marginBottom: 16, marginTop: 0 }}>What We Install</h2>
-          <p style={{ fontSize: 15, color: "#6b7c8d", lineHeight: 1.75, marginBottom: 20, marginTop: 0 }}>From kitchen to laundry appliances, our team handles all the hard stuff with precision and care.</p>
+          <p style={{ fontSize: 15, color: "#56677a", lineHeight: 1.75, marginBottom: 20, marginTop: 0 }}>From kitchen to laundry appliances, our team handles all the hard stuff with precision and care.</p>
           <div className="jeff-wwi-mobilephoto" style={{ display: "none", marginBottom: 20 }}>
             <img key={mobilePhotoIdx} src={allInstallPhotos[mobilePhotoIdx]} alt={photoAlt(allInstallPhotos[mobilePhotoIdx])} width="800" height="600" loading="lazy" style={{ width: "100%", height: 200, objectFit: "cover", borderRadius: 10, display: "block", animation: "fadeInPhoto 0.6s ease" }} />
           </div>
@@ -577,8 +579,8 @@ function AboutPage() {
         <div className="jeff-two-col" style={{ maxWidth: 1000, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }}>
           <div ref={bodyLeft}>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 34, color: "#0d1b2a", marginBottom: 20, marginTop: 0 }}>Built on Quality & Reliability</h2>
-            <p style={{ fontSize: 16, color: "#6b7c8d", lineHeight: 1.8, marginBottom: 20, marginTop: 0 }}>At Jeff's Installation, we're an energetic, detail-oriented team that takes pride in every install we complete. From single fridges to full multi-unit kitchen buildouts, we show up on time and get it done right the first time.</p>
-            <p style={{ fontSize: 16, color: "#6b7c8d", lineHeight: 1.8, marginBottom: 20, marginTop: 0 }}>We work with homeowners, builders, realtors, and property managers across Alberta and British Columbia — delivering seamless, efficient service every step of the way.</p>
+            <p style={{ fontSize: 16, color: "#56677a", lineHeight: 1.8, marginBottom: 20, marginTop: 0 }}>At Jeff's Installation, we're an energetic, detail-oriented team that takes pride in every install we complete. From single fridges to full multi-unit kitchen buildouts, we show up on time and get it done right the first time.</p>
+            <p style={{ fontSize: 16, color: "#56677a", lineHeight: 1.8, marginBottom: 20, marginTop: 0 }}>We work with homeowners, builders, realtors, and property managers across Alberta and British Columbia — delivering seamless, efficient service every step of the way.</p>
             <ul style={{ listStyle: "none", padding: 0, margin: "28px 0 0" }}>
               {whyItems.map((item) => (
                 <li key={item} style={{ fontSize: 15, color: "#1c2b3a", padding: "10px 0 10px 28px", borderBottom: "1px solid #ddd8d0", position: "relative" }}>
@@ -591,7 +593,7 @@ function AboutPage() {
         </div>
       </div>
       <div ref={locSection} style={{ background: "#f8f5f0", padding: "80px 5%", textAlign: "center" }}>
-        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>Where We Work</div>
+        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>Where We Work</div>
         <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 36, color: "#0d1b2a", marginTop: 12, marginBottom: 32 }}>Serving Alberta & BC</h2>
         <div style={{ display: "flex", justifyContent: "center", gap: 20, flexWrap: "wrap" }}>
           {["Edmonton, AB","Calgary, AB","Kelowna, BC"].map((city) => (
@@ -613,7 +615,7 @@ function ContactPage() {
   const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "", service: "", message: "" })
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
   const inputStyle = { width: "100%", background: "#f8f5f0", border: "1px solid #ddd8d0", borderRadius: 6, padding: "11px 14px", fontFamily: "'DM Sans', sans-serif", fontSize: 15, color: "#1c2b3a", outline: "none", boxSizing: "border-box" }
-  const labelStyle = { display: "block", fontSize: 13, fontWeight: 600, color: "#6b7c8d", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 7 }
+  const labelStyle = { display: "block", fontSize: 13, fontWeight: 600, color: "#56677a", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 7 }
   const heroText = useReveal("reveal", 0)
   const infoCol = useReveal("reveal-left", 0)
   const formCol = useReveal("reveal-right", 150)
@@ -672,7 +674,7 @@ function ContactPage() {
               { label: "Availability", value: "Same-day · Response within the day", href: null },
             ].map((d) => (
               <div key={d.label} style={{ marginBottom: 22 }}>
-                <strong style={{ display: "block", fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#6b7c8d", marginBottom: 4 }}>{d.label}</strong>
+                <strong style={{ display: "block", fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#56677a", marginBottom: 4 }}>{d.label}</strong>
                 {d.href
                   ? <a href={d.href} style={{ fontSize: 15, color: "#0d1b2a", fontWeight: 500, textDecoration: "none" }}>{d.value}</a>
                   : <span style={{ fontSize: 15, color: "#0d1b2a", fontWeight: 500 }}>{d.value}</span>
@@ -686,7 +688,7 @@ function ContactPage() {
               <div style={{ textAlign: "center", padding: "40px 20px" }}>
                 <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}><GoldCheck size={52} /></div>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 22, marginBottom: 12, marginTop: 0 }}>Request Received!</h3>
-                <p style={{ color: "#6b7c8d", lineHeight: 1.7, margin: 0 }}>Thanks! Jeff's team will be in touch with you within the day.</p>
+                <p style={{ color: "#56677a", lineHeight: 1.7, margin: 0 }}>Thanks! Jeff's team will be in touch with you within the day.</p>
               </div>
             ) : (
               <>
@@ -716,7 +718,7 @@ function ContactPage() {
                 <button
                   onClick={handleSubmit}
                   disabled={loading}
-                  style={{ width: "100%", background: loading ? "#6b7c8d" : "#0d1b2a", color: "#ffffff", border: "none", padding: 14, borderRadius: 6, fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 600, cursor: loading ? "default" : "pointer" }}
+                  style={{ width: "100%", background: loading ? "#56677a" : "#0d1b2a", color: "#ffffff", border: "none", padding: 14, borderRadius: 6, fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 600, cursor: loading ? "default" : "pointer" }}
                 >
                   {loading ? "Sending..." : "Send Request →"}
                 </button>
@@ -754,9 +756,9 @@ function ServicesPage({ onNavigate }) {
                 {s.reverse ? (
                   <>
                     <div>
-                      <div style={{ fontSize: 14, fontWeight: 600, color: "#c9973a", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>{s.tag}</div>
+                      <div style={{ fontSize: 14, fontWeight: 600, color: "#8a6420", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>{s.tag}</div>
                       <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 30, color: "#0d1b2a", marginBottom: 14, marginTop: 0 }}>{s.title}</h2>
-                      <p style={{ fontSize: 16, color: "#6b7c8d", lineHeight: 1.75, marginBottom: 22, marginTop: 0 }}>{s.description}</p>
+                      <p style={{ fontSize: 16, color: "#56677a", lineHeight: 1.75, marginBottom: 22, marginTop: 0 }}>{s.description}</p>
                       <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                         {s.items.map((item) => (
                           <li key={item} style={{ fontSize: 14, color: "#1c2b3a", padding: "5px 0 5px 22px", position: "relative" }}>
@@ -772,9 +774,9 @@ function ServicesPage({ onNavigate }) {
                   <>
                     <img src={s.image} alt={`${s.title} - appliance installation in Edmonton`} loading="lazy" width="800" height="600" style={{ width: "100%", height: 320, objectFit: "cover", borderRadius: 10, display: "block" }} />
                     <div>
-                      <div style={{ fontSize: 14, fontWeight: 600, color: "#c9973a", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>{s.tag}</div>
+                      <div style={{ fontSize: 14, fontWeight: 600, color: "#8a6420", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>{s.tag}</div>
                       <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 30, color: "#0d1b2a", marginBottom: 14, marginTop: 0 }}>{s.title}</h2>
-                      <p style={{ fontSize: 16, color: "#6b7c8d", lineHeight: 1.75, marginBottom: 22, marginTop: 0 }}>{s.description}</p>
+                      <p style={{ fontSize: 16, color: "#56677a", lineHeight: 1.75, marginBottom: 22, marginTop: 0 }}>{s.description}</p>
                       <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                         {s.items.map((item) => (
                           <li key={item} style={{ fontSize: 14, color: "#1c2b3a", padding: "5px 0 5px 22px", position: "relative" }}>
@@ -793,7 +795,7 @@ function ServicesPage({ onNavigate }) {
       </div>
       {/* Book Now CTA */}
       <div style={{ textAlign: "center", padding: "60px 5% 80px", background: "#ffffff" }}>
-        <p style={{ fontSize: 16, color: "#6b7c8d", marginBottom: 24, marginTop: 0 }}>Ready to get started? Book your installation online in minutes.</p>
+        <p style={{ fontSize: 16, color: "#56677a", marginBottom: 24, marginTop: 0 }}>Ready to get started? Book your installation online in minutes.</p>
         <Link
           to="book" onNavigate={onNavigate}
           style={{
@@ -829,11 +831,12 @@ function Footer({ onNavigate }) {
           <img
             src={LOGO_SRC}
             alt="Jeff's Installation"
+            width="46"
             height="46"
             loading="lazy"
-            style={{ height: 46, marginBottom: 16, display: "block" }}
+            style={{ width: 46, height: 46, marginBottom: 16, display: "block" }}
           />
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.45)", lineHeight: 1.75, maxWidth: 280, margin: 0 }}>
+          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", lineHeight: 1.75, maxWidth: 280, margin: 0 }}>
             Professional appliance installation for homes and multi-unit properties across Western Canada.
           </p>
         </div>
@@ -870,7 +873,7 @@ function Footer({ onNavigate }) {
         style={{
           maxWidth: 1100, margin: "28px auto 0",
           display: "flex", justifyContent: "space-between", alignItems: "center",
-          fontSize: 13, color: "rgba(255,255,255,0.3)",
+          fontSize: 13, color: "rgba(255,255,255,0.6)",
         }}
       >
         <span>© 2025 Jeff's Installation LTD. All rights reserved.</span>
@@ -1028,13 +1031,13 @@ function BookPage({ onNavigate }) {
   }
 
   const inputStyle = { width: "100%", background: "#f8f5f0", border: "1px solid #ddd8d0", borderRadius: 6, padding: "13px 16px", fontFamily: "'DM Sans', sans-serif", fontSize: 15, color: "#1c2b3a", outline: "none", boxSizing: "border-box" }
-  const labelStyle = { display: "block", fontSize: 12, fontWeight: 600, color: "#6b7c8d", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 7 }
+  const labelStyle = { display: "block", fontSize: 12, fontWeight: 600, color: "#56677a", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 7 }
 
   const ToggleBtn = ({ value, current, onClick, children }) => (
     <button onClick={() => onClick(current === value ? null : value)} style={{
       padding: "9px 22px", borderRadius: 6, border: `1px solid ${current === value ? "#c9973a" : "#ddd8d0"}`,
       background: current === value ? "rgba(201,151,58,0.1)" : "#f8f5f0",
-      color: current === value ? "#0d1b2a" : "#6b7c8d",
+      color: current === value ? "#0d1b2a" : "#56677a",
       fontFamily: "'DM Sans', sans-serif", fontSize: 14, fontWeight: current === value ? 600 : 400,
       cursor: "pointer", transition: "all 0.15s",
     }}>{children}</button>
@@ -1074,7 +1077,7 @@ function BookPage({ onNavigate }) {
         <div style={{ maxWidth: 960, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 44 }}>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(22px, 3.5vw, 34px)", color: "#0d1b2a", margin: "0 0 10px" }}>Choose Your Services</h2>
-            <p style={{ fontSize: 15, color: "#6b7c8d", margin: 0 }}>Select one or more — we'll confirm scheduling and final price after reviewing your request.</p>
+            <p style={{ fontSize: 15, color: "#56677a", margin: 0 }}>Select one or more — we'll confirm scheduling and final price after reviewing your request.</p>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
@@ -1132,7 +1135,7 @@ function BookPage({ onNavigate }) {
                 <span style={{ fontSize: 15, fontWeight: 700, color: "#e4b86a" }}>${TRIP_CHARGE}</span>
               </div>
               <div style={{ padding: "16px 18px" }}>
-                <p style={{ fontSize: 14, color: "#6b7c8d", lineHeight: 1.6, margin: "0 0 12px" }}>A ${TRIP_CHARGE} trip charge applies to installations in:</p>
+                <p style={{ fontSize: 14, color: "#56677a", lineHeight: 1.6, margin: "0 0 12px" }}>A ${TRIP_CHARGE} trip charge applies to installations in:</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                   {TRIP_CHARGE_AREAS.map((a) => (
                     <span key={a} style={{ fontSize: 13, color: "#0d1b2a", background: "#f8f5f0", border: "1px solid #ede9e2", borderRadius: 20, padding: "5px 12px" }}>{a}</span>
@@ -1166,20 +1169,20 @@ function BookPage({ onNavigate }) {
       <div id="booking-form" style={{ background: "#f8f5f0", padding: "80px 5%" }}>
         <div style={{ maxWidth: 620, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 36 }}>
-            <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 12 }}>Next Step</div>
+            <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 12 }}>Next Step</div>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(22px, 3.5vw, 34px)", color: "#0d1b2a", margin: "0 0 12px" }}>Submit Your Booking Request</h2>
             {/* Key UX line */}
             <div style={{ display: "inline-block", background: "rgba(201,151,58,0.1)", border: "1px solid rgba(201,151,58,0.3)", borderRadius: 8, padding: "10px 18px", fontSize: 14, color: "#0d1b2a", fontWeight: 500, marginBottom: 12 }}>
               Quick 30-second request — we'll confirm details and pricing with you before booking.
             </div>
-            <p style={{ fontSize: 14, color: "#6b7c8d", lineHeight: 1.65, margin: 0 }}>No payment is collected at this stage. We'll review your request and follow up to confirm.</p>
+            <p style={{ fontSize: 14, color: "#56677a", lineHeight: 1.65, margin: 0 }}>No payment is collected at this stage. We'll review your request and follow up to confirm.</p>
           </div>
 
           {submitted ? (
             <div style={{ background: "#fff", borderRadius: 14, border: "1px solid #ddd8d0", padding: "56px 40px", textAlign: "center" }}>
               <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}><GoldCheck size={52} /></div>
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 24, color: "#0d1b2a", marginBottom: 12, marginTop: 0 }}>Booking Request Sent!</h3>
-              <p style={{ fontSize: 15, color: "#6b7c8d", lineHeight: 1.7, margin: "0 0 16px" }}>Jeff's team will review your request and reach out within the day to confirm pricing and scheduling.</p>
+              <p style={{ fontSize: 15, color: "#56677a", lineHeight: 1.7, margin: "0 0 16px" }}>Jeff's team will review your request and reach out within the day to confirm pricing and scheduling.</p>
               <div style={{ display: "inline-block", background: "rgba(201,151,58,0.1)", border: "1px solid rgba(201,151,58,0.3)", borderRadius: 8, padding: "10px 18px", fontSize: 14, color: "#0d1b2a", fontWeight: 600 }}>
                 Payment is not required at this stage.
               </div>
@@ -1190,7 +1193,7 @@ function BookPage({ onNavigate }) {
               {/* Selected services summary */}
               {selectedItems.length > 0 && (
                 <div style={{ marginBottom: 24, background: "#f8f5f0", borderRadius: 10, padding: "16px 18px" }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#6b7c8d", marginBottom: 10 }}>Selected Services</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#56677a", marginBottom: 10 }}>Selected Services</div>
                   {selectedItems.map((item) => (
                     <div key={item.key} style={{ display: "flex", justifyContent: "space-between", padding: "5px 0", borderBottom: "1px solid #ede9e2" }}>
                       <span style={{ fontSize: 13, color: "#1c2b3a" }}>{item.label}</span>
@@ -1198,15 +1201,15 @@ function BookPage({ onNavigate }) {
                     </div>
                   ))}
                   <div style={{ display: "flex", justifyContent: "space-between", paddingTop: 8, marginTop: 2 }}>
-                    <span style={{ fontSize: 12, color: "#6b7c8d" }}>Estimated Total</span>
+                    <span style={{ fontSize: 12, color: "#56677a" }}>Estimated Total</span>
                     <span style={{ fontSize: 14, fontWeight: 700, color: "#c9973a" }}>${total}</span>
                   </div>
-                  <p style={{ fontSize: 11, color: "#9aabb8", margin: "6px 0 0" }}>Final price confirmed after review.</p>
+                  <p style={{ fontSize: 11, color: "#5a6b7c", margin: "6px 0 0" }}>Final price confirmed after review.</p>
                 </div>
               )}
 
               {/* Required Information */}
-              <div style={{ fontSize: 12, fontWeight: 700, color: "#c9973a", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 16 }}>Required Information</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: "#8a6420", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 16 }}>Required Information</div>
               <div style={{ marginBottom: 14 }}><label style={labelStyle}>Full Name *</label><input name="name" placeholder="Your name" value={form.name} onChange={handleChange} style={inputStyle} /></div>
               <div style={{ marginBottom: 14 }}><label style={labelStyle}>Phone Number *</label><input name="phone" placeholder="Your phone number" value={form.phone} onChange={handleChange} style={inputStyle} /></div>
               <div style={{ marginBottom: 14 }}><label style={labelStyle}>Email Address *</label><input name="email" type="email" placeholder="your@email.com" value={form.email} onChange={handleChange} style={inputStyle} /></div>
@@ -1214,7 +1217,7 @@ function BookPage({ onNavigate }) {
               <div style={{ marginBottom: 22 }}><label style={labelStyle}>Preferred Installation Date *</label><input name="date" type="date" value={form.date} onChange={handleChange} style={inputStyle} /></div>
 
               {/* Quick Details */}
-              <div style={{ fontSize: 12, fontWeight: 700, color: "#c9973a", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 16 }}>Quick Details</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: "#8a6420", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 16 }}>Quick Details</div>
               <div style={{ marginBottom: 16 }}>
                 <label style={labelStyle}>Haul-away needed?</label>
                 <div style={{ display: "flex", gap: 10 }}>
@@ -1231,15 +1234,15 @@ function BookPage({ onNavigate }) {
               </div>
 
               {/* Optional Details */}
-              <div style={{ fontSize: 12, fontWeight: 700, color: "#c9973a", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 16 }}>Optional Details</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: "#8a6420", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 16 }}>Optional Details</div>
               <div style={{ marginBottom: 14 }}><label style={labelStyle}>Model number (if available)</label><input name="model" placeholder="Enter model number" value={form.model} onChange={handleChange} style={inputStyle} /></div>
 
               {/* Photo upload */}
               <div style={{ marginBottom: 14 }}>
                 <label style={labelStyle}>Upload a photo (optional)</label>
                 <label style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, border: "2px dashed #ddd8d0", borderRadius: 8, padding: "28px 20px", cursor: "pointer", background: "#f8f5f0", textAlign: "center" }}>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9aabb8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
-                  <span style={{ fontSize: 13, color: "#9aabb8" }}>{photoFile ? photoFile.name : "Click to upload or drag and drop"}</span>
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5a6b7c" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+                  <span style={{ fontSize: 13, color: "#5a6b7c" }}>{photoFile ? photoFile.name : "Click to upload or drag and drop"}</span>
                   <input type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => setPhotoFile(e.target.files?.[0] || null)} />
                 </label>
               </div>
@@ -1248,12 +1251,12 @@ function BookPage({ onNavigate }) {
 
               {error && <p style={{ fontSize: 13, color: "#c0392b", margin: "0 0 12px" }}>{error}</p>}
               <button onClick={handleSubmit} disabled={loading}
-                style={{ width: "100%", background: loading ? "#6b7c8d" : "#0d1b2a", color: "#ffffff", border: "none", padding: 16, borderRadius: 6, fontFamily: "'DM Sans', sans-serif", fontSize: 16, fontWeight: 700, cursor: loading ? "default" : "pointer" }}>
+                style={{ width: "100%", background: loading ? "#56677a" : "#0d1b2a", color: "#ffffff", border: "none", padding: 16, borderRadius: 6, fontFamily: "'DM Sans', sans-serif", fontSize: 16, fontWeight: 700, cursor: loading ? "default" : "pointer" }}>
                 {loading ? "Sending..." : "Submit Request"}
               </button>
               <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginTop: 14, padding: "12px 14px", background: "#f8f5f0", borderRadius: 8 }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9aabb8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 1 }}><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                <p style={{ fontSize: 12, color: "#9aabb8", margin: 0, lineHeight: 1.6 }}>Payment is not required at this stage. We'll confirm details, pricing, and scheduling with you.</p>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5a6b7c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 1 }}><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <p style={{ fontSize: 12, color: "#5a6b7c", margin: 0, lineHeight: 1.6 }}>Payment is not required at this stage. We'll confirm details, pricing, and scheduling with you.</p>
               </div>
             </div>
           )}
@@ -1289,7 +1292,7 @@ function BookPage({ onNavigate }) {
               </div>
 
               {/* Pricing options */}
-              <div style={{ fontSize: 12, fontWeight: 700, color: "#6b7c8d", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 10 }}>Pricing Options</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: "#56677a", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 10 }}>Pricing Options</div>
               {detailModal.items.map((item, idx) => (
                 <div key={idx} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderBottom: "1px solid #f0ece6" }}>
                   <span style={{ fontSize: 14, color: "#1c2b3a" }}>{item.label}</span>
@@ -1298,7 +1301,7 @@ function BookPage({ onNavigate }) {
               ))}
 
               {/* What's included */}
-              <div style={{ fontSize: 12, fontWeight: 700, color: "#6b7c8d", letterSpacing: "0.08em", textTransform: "uppercase", margin: "22px 0 12px" }}>What's Included</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: "#56677a", letterSpacing: "0.08em", textTransform: "uppercase", margin: "22px 0 12px" }}>What's Included</div>
               <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px" }}>
                 {detailModal.includes.map((inc) => (
                   <li key={inc} style={{ fontSize: 15, color: "#1c2b3a", padding: "7px 0 7px 24px", borderBottom: "1px solid #f0ece6", position: "relative" }}>
@@ -1312,7 +1315,7 @@ function BookPage({ onNavigate }) {
 
               {/* Note */}
               {detailModal.note && (
-                <p style={{ fontSize: 13, color: "#6b7c8d", background: "#f8f5f0", borderRadius: 6, padding: "10px 14px", margin: "0 0 8px", borderLeft: "3px solid #c9973a", lineHeight: 1.65 }}>{detailModal.note}</p>
+                <p style={{ fontSize: 13, color: "#56677a", background: "#f8f5f0", borderRadius: 6, padding: "10px 14px", margin: "0 0 8px", borderLeft: "3px solid #c9973a", lineHeight: 1.65 }}>{detailModal.note}</p>
               )}
             </div>
           </div>
@@ -1347,7 +1350,7 @@ function ReviewsSection() {
   return (
     <div style={{ background: "#f8f5f0", padding: "100px 5%", fontFamily: "'DM Sans', sans-serif" }}>
       <div ref={headerRef} style={{ textAlign: "center", marginBottom: 52 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>Customer Reviews</div>
+        <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>Customer Reviews</div>
         <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 42px)", color: "#0d1b2a", margin: 0 }}>What Our Customers Say</h2>
       </div>
       <div ref={widgetRef} style={{ maxWidth: 1100, margin: "0 auto", minHeight: 320 }}>
@@ -1367,7 +1370,7 @@ function FAQSection({ onNavigate }) {
     <section style={{ background: "#ffffff", padding: "90px 5%", fontFamily: "'DM Sans', sans-serif" }}>
       <div style={{ maxWidth: 820, margin: "0 auto" }}>
         <div ref={headerRef} style={{ textAlign: "center", marginBottom: 40 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#c9973a", marginBottom: 14 }}>FAQ</div>
+          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase", color: "#8a6420", marginBottom: 14 }}>FAQ</div>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 42px)", color: "#0d1b2a", margin: 0 }}>Appliance Installation Questions</h2>
         </div>
         {FAQS.map((f) => (
@@ -1375,11 +1378,11 @@ function FAQSection({ onNavigate }) {
             <summary style={{ cursor: "pointer", listStyle: "none" }}>
               <h3 style={{ display: "inline", fontFamily: "'DM Sans', sans-serif", fontSize: 16, fontWeight: 600, color: "#0d1b2a", margin: 0 }}>{f.q}</h3>
             </summary>
-            <p style={{ fontSize: 15, color: "#6b7c8d", lineHeight: 1.75, margin: "12px 0 0" }}>{f.a}</p>
+            <p style={{ fontSize: 15, color: "#56677a", lineHeight: 1.75, margin: "12px 0 0" }}>{f.a}</p>
           </details>
         ))}
         <div style={{ borderTop: "1px solid #ddd8d0", paddingTop: 28, textAlign: "center" }}>
-          <Link to="book" onNavigate={onNavigate} style={{ color: "#c9973a", fontWeight: 600, fontSize: 15 }}>See the full appliance installation price list →</Link>
+          <Link to="book" onNavigate={onNavigate} style={{ color: "#8a6420", fontWeight: 600, fontSize: 15 }}>See the full appliance installation price list →</Link>
         </div>
       </div>
     </section>
