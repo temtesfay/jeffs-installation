@@ -161,6 +161,9 @@ function injectAnimStyles() {
   document.head.appendChild(style)
 }
 
+// Also holds the mobile nav/layout CSS, so load it on every page, not only those using useReveal.
+injectAnimStyles()
+
 // useReveal(type, delay) — attach the returned ref to any DOM element
 // type: "reveal" | "reveal-left" | "reveal-right" | "reveal-scale"
 function useReveal(type = "reveal", delay = 0) {

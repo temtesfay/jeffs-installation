@@ -151,16 +151,16 @@
       "title": "Hood Fan Installation",
       "images": [
         {
+          "src": "/images/Chimney-Hood-Fan.webp",
+          "label": "Chimney Hood Fan"
+        },
+        {
           "src": "/images/Under-Cabinet-Hood-Fan.webp",
           "label": "Under-Cabinet Hood"
         },
         {
           "src": "/images/Insert-Hood-Fan.webp",
           "label": "Insert Hood Fan"
-        },
-        {
-          "src": "/images/Chimney-Hood-Fan.webp",
-          "label": "Chimney Hood Fan"
         }
       ],
       "waterline": false,
@@ -227,15 +227,15 @@
       "title": "Wall Oven",
       "images": [
         {
+          "src": "/images/Double-Wall-Oven-Installed.webp",
+          "label": "Double Wall Oven"
+        },
+        {
           "src": "/images/Wall-Oven.webp",
           "label": "Single Wall Oven"
         },
         {
           "src": "/images/Double-Wall-Oven.webp",
-          "label": "Double Wall Oven"
-        },
-        {
-          "src": "/images/Double-Wall-Oven-Installed.webp",
           "label": "Double Wall Oven"
         }
       ],
