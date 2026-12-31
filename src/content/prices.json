@@ -51,7 +51,7 @@
       "title": "Dishwasher Installation",
       "images": [
         {
-          "src": "/images/Dishwasher.webp",
+          "src": "/images/Dishwasher-Installed.webp",
           "label": "Dishwasher"
         },
         {
@@ -157,6 +157,10 @@
         {
           "src": "/images/Insert-Hood-Fan.webp",
           "label": "Insert Hood Fan"
+        },
+        {
+          "src": "/images/Chimney-Hood-Fan.webp",
+          "label": "Chimney Hood Fan"
         }
       ],
       "waterline": false,
@@ -229,6 +233,10 @@
         {
           "src": "/images/Double-Wall-Oven.webp",
           "label": "Double Wall Oven"
+        },
+        {
+          "src": "/images/Double-Wall-Oven-Installed.webp",
+          "label": "Double Wall Oven"
         }
       ],
       "waterline": false,
@@ -287,8 +295,8 @@
       "title": "TV Mounting",
       "images": [
         {
-          "src": "/images/General.webp",
-          "label": ""
+          "src": "/images/TV-Mounting.webp",
+          "label": "Wall-Mounted TV"
         }
       ],
       "waterline": false,
@@ -303,6 +311,38 @@
         {
           "label": "TV Mount Installation",
           "price": 110
+        }
+      ]
+    },
+    {
+      "id": "showerdoor",
+      "title": "Shower Doors",
+      "images": [
+        {
+          "src": "/images/Shower-Door-Sliding.webp",
+          "label": "Sliding Bathtub Door"
+        },
+        {
+          "src": "/images/Shower-Door-Corner.webp",
+          "label": "Corner Enclosure"
+        }
+      ],
+      "waterline": false,
+      "includes": [
+        "Sliding barn-door style bathtub doors",
+        "Corner enclosures with pivot door & fixed side panel",
+        "Glass, frame & hardware installed",
+        "Door alignment checked & tested"
+      ],
+      "note": "Different size or style? Contact us for a custom quote.",
+      "items": [
+        {
+          "label": "Sliding bathtub glass door (barn-door style)",
+          "price": 250
+        },
+        {
+          "label": "Corner glass shower enclosure (pivot door with fixed side panel)",
+          "price": 290
         }
       ]
     }

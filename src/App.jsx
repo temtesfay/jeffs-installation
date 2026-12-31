@@ -859,6 +859,40 @@ function Footer({ onNavigate }) {
 
 // ─── Book Page ────────────────────────────────────────────────────────────────
 
+// Arrows and dots shared by the photo carousels on the Book page.
+function CarouselControls({ count, idx, setIdx }) {
+  if (count < 2) return null
+  return (
+    <>
+      <button onClick={() => setIdx(i => (i - 1 + count) % count)}
+        style={{ position: "absolute", left: 8, top: "50%", transform: "translateY(-50%)", width: 28, height: 28, borderRadius: "50%", background: "rgba(0,0,0,0.45)", border: "none", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>‹</button>
+      <button onClick={() => setIdx(i => (i + 1) % count)}
+        style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", width: 28, height: 28, borderRadius: "50%", background: "rgba(0,0,0,0.45)", border: "none", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>›</button>
+      <div style={{ position: "absolute", bottom: 8, left: "50%", transform: "translateX(-50%)", display: "flex", gap: 4 }}>
+        {Array.from({ length: count }, (_, i) => (
+          <button key={i} onClick={() => setIdx(i)} style={{ width: i === idx ? 16 : 6, height: 6, borderRadius: 3, border: "none", background: i === idx ? "#c9973a" : "rgba(255,255,255,0.65)", cursor: "pointer", padding: 0, transition: "width 0.2s" }} />
+        ))}
+      </div>
+    </>
+  )
+}
+
+const BUILT_IN_PHOTOS = [
+  { src: "/images/Built-In-Panel-Kitchen.webp", alt: "Built-in and panel appliance installation - Jeff's Installation Edmonton" },
+  { src: "/images/Built-In-Panel-Fridge.webp", alt: "Built-in panel-ready fridge installation - Jeff's Installation Edmonton" },
+]
+
+function BuiltInPhotos() {
+  const [idx, setIdx] = useState(0)
+  const photo = BUILT_IN_PHOTOS[idx]
+  return (
+    <div style={{ position: "relative" }}>
+      <img src={photo.src} alt={photo.alt} loading="lazy" style={{ width: "100%", height: 180, objectFit: "cover", display: "block" }} />
+      <CarouselControls count={BUILT_IN_PHOTOS.length} idx={idx} setIdx={setIdx} />
+    </div>
+  )
+}
+
 // ─── Price Card (extracted so useState hook works per card) ───────────────────
 function PriceCard({ cat, isSelected, toggleItem, setDetailModal }) {
   const [photoIdx, setPhotoIdx] = useState(0)
@@ -882,19 +916,7 @@ function PriceCard({ cat, isSelected, toggleItem, setDetailModal }) {
             {cat.photoLabels[photoIdx]}
           </div>
         )}
-        {imgs.length > 1 && (
-          <>
-            <button onClick={() => setPhotoIdx(i => (i - 1 + imgs.length) % imgs.length)}
-              style={{ position: "absolute", left: 8, top: "50%", transform: "translateY(-50%)", width: 28, height: 28, borderRadius: "50%", background: "rgba(0,0,0,0.45)", border: "none", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>‹</button>
-            <button onClick={() => setPhotoIdx(i => (i + 1) % imgs.length)}
-              style={{ position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", width: 28, height: 28, borderRadius: "50%", background: "rgba(0,0,0,0.45)", border: "none", color: "#fff", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>›</button>
-            <div style={{ position: "absolute", bottom: 8, left: "50%", transform: "translateX(-50%)", display: "flex", gap: 4 }}>
-              {imgs.map((_, i) => (
-                <button key={i} onClick={() => setPhotoIdx(i)} style={{ width: i === photoIdx ? 16 : 6, height: 6, borderRadius: 3, border: "none", background: i === photoIdx ? "#c9973a" : "rgba(255,255,255,0.65)", cursor: "pointer", padding: 0, transition: "width 0.2s" }} />
-              ))}
-            </div>
-          </>
-        )}
+        <CarouselControls count={imgs.length} idx={photoIdx} setIdx={setPhotoIdx} />
       </div>
       {/* Header */}
       <div style={{ background: "#0d1b2a", padding: "12px 18px" }}>
@@ -1067,7 +1089,7 @@ function BookPage({ onNavigate }) {
 
             {/* Built-In / Specialty card */}
             <div style={{ border: "2px solid #c9973a", borderRadius: 12, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-              <img src="/images/General3.webp" alt="Built-in and panel appliance installation - Jeff's Installation Edmonton" loading="lazy" style={{ width: "100%", height: 180, objectFit: "cover", display: "block" }} />
+              <BuiltInPhotos />
               <div style={{ background: "#c9973a", padding: "12px 18px" }}>
                 <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 16, color: "#0d1b2a", margin: 0 }}>Built-In, Specialty & Bundle Packages</h3>
               </div>

@@ -40,7 +40,6 @@ const fromPrice = (id) => {
   const items = PRICE_CATEGORIES.find((c) => c.id === id)?.items || []
   return items.length ? Math.min(...items.map((i) => i.price)) : null
 }
-const lowest = Math.min(...PRICE_CATEGORIES.flatMap((c) => c.items.map((i) => i.price)))
 const list = (arr) => (arr.length > 1 ? arr.slice(0, -1).join(", ") + " and " + arr.at(-1) : arr.join(""))
 const PHONE = SITE.phoneDisplay
 
@@ -86,14 +85,15 @@ export const PAGE_META = {
 
 // Visible on the home page and mirrored in FAQPage JSON-LD (the two must match).
 // Answers are built from the live price list, so editing prices in /admin updates them too.
-const costParts = [["dishwasher", "dishwasher installation"], ["laundry", "washer and dryer installation"], ["microwave", "microwave installation"]]
-  .filter(([id]) => fromPrice(id) !== null)
-  .map(([id, name]) => `${name} from $${fromPrice(id)}`)
+// Lists the exact price of every item in the most-booked sections.
+const costParts = ["dishwasher", "laundry", "fridge", "microwave", "range"]
+  .flatMap((id) => PRICE_CATEGORIES.find((c) => c.id === id)?.items || [])
+  .map((i) => `${i.label.replace(/ Installation\b/, "")} $${i.price}`)
 
 export const FAQS = [
   {
     q: "How much does appliance installation cost in Edmonton?",
-    a: `Standard installs start at $${lowest}${costParts.length ? `, with ${list(costParts)}` : ""}. The full price list is on our booking page.`,
+    a: `${costParts.length ? `Our standard installation prices are: ${list(costParts)}. ` : ""}The full price list is on our booking page.`,
   },
   ...(fromPrice("dishwasher") !== null ? [{
     q: "How much does dishwasher installation cost in Edmonton?",
