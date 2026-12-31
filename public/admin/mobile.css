@@ -1,0 +1,29 @@
+/* Phone layout for the Decap CMS editing screen, which is otherwise fixed at 800px wide.
+   Class names are matched by component name, so re-check this file when changing the Decap version. */
+@media (max-width: 799px) {
+  [class*="-EditorContainer"],
+  [class*="-ToolbarContainer"] { min-width: 0 !important; }
+
+  /* Top bar: back arrow + saved status on the left, Publish on the right */
+  [class*="-ToolbarSectionMeta"],
+  [class*="-BackCollection"],
+  [class*="-PreviewButtonContainer"] { display: none !important; }
+  [class*="-ToolbarSectionBackLink"] { flex: 1 1 auto; min-width: 0; padding: 0 12px !important; border-right: 0 !important; }
+  [class*="-ToolbarSectionMain"] { flex: 0 0 auto !important; padding: 0 !important; }
+  [class*="-ToolbarSubSectionLast"]:not(:has(button)) { display: none !important; }
+  [class*="-ToolbarSubSectionFirst"] { margin: 0 !important; }
+
+  /* Less nesting, so fields use the full width */
+  [class*="-ControlPaneContainer"] { padding-left: 0 !important; padding-right: 0 !important; }
+  [class*="-PreviewPaneContainer"] { padding: 16px 10px 96px !important; }
+  [class*="-ListItem"] > div:last-child,
+  [class*="-ControlContainer"] > div:last-child:not([class*="-"]) { padding-left: 8px !important; padding-right: 8px !important; }
+
+  /* 16px stops iPhones zooming in when a field is tapped */
+  input, textarea, select { font-size: 16px !important; }
+
+  /* Finger-sized expand / move / delete buttons on list items */
+  [class*="-StyledListItemTopBar"] { height: 44px !important; }
+  [class*="-StyledListItemTopBar"] > button,
+  [class*="-StyledListItemTopBar"] [class*="-TopBarButtonSpan"] { width: 48px !important; height: 44px !important; display: flex !important; align-items: center; justify-content: center; }
+}

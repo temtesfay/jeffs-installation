@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Website Editor | Jeff's Installation</title>
+    <link rel="stylesheet" href="/admin/mobile.css" />
     <link rel="icon" type="image/png" href="/favicon.png" />
   </head>
   <body>
     <!-- Decap CMS: edits are saved as commits to GitHub; Netlify then rebuilds the site. -->
-    <!-- 3.9.0+ is needed for DecapBridge's "Login with Google / Microsoft" -->
-    <script src="https://unpkg.com/decap-cms@3.9.0/dist/decap-cms.js"></script>
+    <!-- 3.20.0 keeps people logged in after a refresh and has a phone-friendly page list.
+         mobile.css depends on this version's class names, so re-check it when updating. -->
+    <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"></script>
   </body>
 </html>
